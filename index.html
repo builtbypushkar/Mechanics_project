@@ -1,0 +1,4547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Universal Force Table — Law of Polygon of Forces</title>
+  <meta name="description" content="Ultra-Black High-Contrast Engineering Mechanics simulator for the Law of Polygon of Coplanar Forces and Universal Force Table Apparatus.">
+
+  <!-- Premium Typography: Inter & JetBrains Mono -->
+  <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <!-- KaTeX for formula rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+  <style>
+/* ==========================================================================
+   REACT BITS INSPIRED HIGH-CONTRAST ULTRA-DARK MONOCHROME DESIGN SYSTEM
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');  
+:root {
+  --bg-void: #000000;
+  --bg-deep: #000000;
+  --bg-base: #040407;
+  --bg-card: #08080f;
+  --bg-elevated: #0f0f18;
+  --bg-input: #020205;
+  --bg-hover: #181826;
+
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-medium: rgba(255, 255, 255, 0.24);
+  --border-strong: rgba(255, 255, 255, 0.44);
+  --border-glow: rgba(255, 255, 255, 0.90);
+  --border-focus: #ffffff;
+
+  --text-primary: #ffffff;
+  --text-secondary: #e4e4e7;
+  --text-tertiary: #a1a1aa;
+  --text-inverse: #000000;
+
+  --accent-white: #ffffff;
+  --accent-silver: #f4f4f5;
+  --canvas-bg: #000000;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --transition-fast: 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-med:  260ms cubic-bezier(0.16, 1, 0.3, 1);
+  --touch-target: 42px;
+}
+
+[data-theme="light"] {
+  --bg-void: #edf0f5;
+  --bg-deep: #f2f4f8;
+  --bg-base: #f8f9fb;
+  --bg-card: #ffffff;
+  --bg-elevated: #ebeef5;
+  --bg-input: #f2f4f8;
+  --bg-hover: #e0e4ee;
+
+  --border-subtle: rgba(0, 0, 0, 0.10);
+  --border-medium: rgba(0, 0, 0, 0.20);
+  --border-strong: rgba(0, 0, 0, 0.40);
+  --border-glow: rgba(0, 0, 0, 0.70);
+  --border-focus: #09090b;
+
+  --text-primary: #09090b;
+  --text-secondary: #3f3f46;
+  --text-tertiary: #71717a;
+  --text-inverse: #ffffff;
+
+  --accent-white: #09090b;
+  --accent-silver: #27272a;
+  --canvas-bg: #f9f9fb;
+}
+.barlow-condensed-thin {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.barlow-condensed-extralight {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.barlow-condensed-light {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.barlow-condensed-regular {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.barlow-condensed-medium {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.barlow-condensed-semibold {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.barlow-condensed-bold {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.barlow-condensed-extrabold {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.barlow-condensed-black {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.barlow-condensed-thin-italic {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 100;
+  font-style: italic;
+}
+
+.barlow-condensed-extralight-italic {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 200;
+  font-style: italic;
+}
+
+.barlow-condensed-light-italic {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.barlow-condensed-regular-italic {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.barlow-condensed-medium-italic {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.barlow-condensed-semibold-italic {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.barlow-condensed-bold-italic {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.barlow-condensed-extrabold-italic {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.barlow-condensed-black-italic {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: "Barlow Condensed", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   REACT BITS ANIMATED SPA PAGES
+   ========================================================================== */
+
+.page-view {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-med), transform var(--transition-med);
+}
+
+.page-view.active {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* React Bits Navigation Pills */
+.page-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  gap: 3px;
+  backdrop-filter: blur(14px);
+}
+
+[data-theme="light"] .page-switch-pill {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.page-switch-btn {
+  padding: 0.38rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.page-switch-btn.active {
+  background: var(--accent-white);
+  color: var(--text-inverse);
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="light"] .page-switch-btn.active {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.page-switch-btn:hover:not(.active) {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* Buttons */
+.btn-icon-square {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-icon-square:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-action {
+  min-height: 36px;
+  padding: 0.42rem 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-action:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-action-primary {
+  background: var(--accent-white);
+  color: var(--text-inverse);
+  border-color: var(--accent-white);
+  font-weight: 700;
+}
+
+.btn-action-primary:hover {
+  opacity: 0.94;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+}
+
+/* ==========================================================================
+   PAGE 1: REACT BITS GET STARTED HERO SCREEN (CLEAN, NO GRID LINES)
+   ========================================================================== */
+
+#viewGetStarted {
+  position: relative;
+  min-height: 100vh;
+  justify-content: space-between;
+  padding: 1.5rem;
+  /* CLEAN, DARK, NO GRID LINES */
+  background: radial-gradient(circle at 50% 20%, #090914 0%, #030307 55%, #000000 100%);
+}
+
+[data-theme="light"] #viewGetStarted {
+  background: radial-gradient(circle at 50% 20%, #e6ebf5 0%, #f0f3f8 60%, #ffffff 100%);
+}
+
+#heroParticlesCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-top-nav, .hero-content-wrapper, .hero-footer-bar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.hero-top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* React Bits: Badge with Pulsing Glow Dot */
+.react-bits-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 1.05rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.07);
+}
+
+.react-bits-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 1);
+  animation: pulse-dot 2.2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
+
+.react-bits-shiny-text {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.45) 0%, #ffffff 50%, rgba(255, 255, 255, 0.45) 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shiny-sweep 4s linear infinite;
+}
+
+@keyframes shiny-sweep {
+  to { background-position: 200% center; }
+}
+
+.hero-content-wrapper {
+  margin: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  padding: clamp(1.2rem, 4vw, 2.8rem) 0 1.6rem;
+}
+
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hero-main-title {
+  font-size: clamp(1.65rem, 5.8vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  max-width: 920px;
+  text-wrap: balance;
+}
+
+.hero-title-accent {
+  background: linear-gradient(135deg, #ffffff 0%, #d4d4d8 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .hero-title-accent {
+  background: linear-gradient(135deg, #09090b 0%, #3f3f46 50%, #18181b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-paragraph {
+  font-size: clamp(0.96rem, 2.2vw, 1.12rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 700px;
+}
+
+/* React Bits Spotlight Bento Grid */
+.hero-bento-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0.6rem 0;
+}
+
+@media (min-width: 768px) {
+  .hero-bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.spotlight-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: rgba(10, 10, 16, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  padding: 1.4rem 1.25rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  text-align: left;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+[data-theme="light"] .spotlight-card {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.20), transparent 45%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+[data-theme="light"] .spotlight-card::before {
+  background: radial-gradient(320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 0, 0, 0.10), transparent 45%);
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8);
+}
+
+.spotlight-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.spotlight-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.spotlight-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.spotlight-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.spotlight-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* React Bits: Shimmer CTA Button */
+.btn-launch-hero {
+  position: relative;
+  min-height: 54px;
+  width: 100%;
+  max-width: 380px;
+  padding: 0.95rem 2.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: var(--accent-white);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: 0 0 32px rgba(255, 255, 255, 0.28), 0 4px 16px rgba(0, 0, 0, 0.8);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.btn-launch-hero:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 52px rgba(255, 255, 255, 0.50), 0 6px 22px rgba(0, 0, 0, 0.9);
+}
+
+.btn-launch-hero:active {
+  transform: scale(0.98);
+}
+
+.btn-launch-hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.70) 50%, transparent 100%);
+  animation: btn-shimmer-sweep 2.8s infinite;
+}
+
+@keyframes btn-shimmer-sweep {
+  0% { left: -100%; }
+  50%, 100% { left: 100%; }
+}
+
+.hero-footer-bar {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-tertiary);
+  padding: 1rem 0 0.5rem;
+}
+
+/* ==========================================================================
+   PAGE 2: MECHANICS SIMULATOR APP SHELL (BALANCED & COMFORTABLE LAYOUT)
+   ========================================================================== */
+
+#viewMechanics {
+  background: var(--bg-void);
+}
+
+.mechanics-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border-medium);
+  padding: 0.75rem 1.4rem;
+  backdrop-filter: blur(16px);
+}
+
+.topbar-container {
+  max-width: 1560px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-return-hero {
+  min-height: 34px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-heading {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.brand-subheading {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.unit-pill-selector {
+  display: flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  padding: 2px;
+}
+
+.unit-pill-btn {
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.unit-pill-btn.active {
+  background: var(--accent-white);
+  color: var(--text-inverse);
+}
+
+/* Sticky Navigation Chips */
+.mechanics-nav-chips {
+  position: sticky;
+  top: 57px;
+  z-index: 40;
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.45rem 1.4rem;
+  gap: 0.5rem;
+}
+
+.mechanics-nav-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab-chip {
+  white-space: nowrap;
+  min-height: 36px;
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all var(--transition-fast);
+}
+
+.nav-tab-chip.active {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   MOBILE NAVBAR OPTIMIZATIONS (FIXED CLEAN SINGLE-ROW, NO UNNECESSARY TAGS)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .mechanics-topbar {
+    padding: 0.45rem 0.85rem;
+  }
+
+  .topbar-container {
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .brand-group {
+    gap: 0.45rem;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .btn-return-hero {
+    min-height: 32px !important;
+    padding: 0.25rem 0.55rem !important;
+    font-size: 0.72rem !important;
+    flex-shrink: 0;
+  }
+
+  .brand-meta {
+    min-width: 0;
+  }
+
+  .brand-heading {
+    font-size: 0.86rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Remove unnecessary info & redundant tags from navbar on mobile */
+  .brand-subheading {
+    display: none !important;
+  }
+
+  .topbar-actions {
+    gap: 0.4rem;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Remove redundant page switch pill in simulator topbar on mobile (Back button handles it) */
+  .mechanics-topbar .page-switch-pill {
+    display: none !important;
+  }
+
+  .unit-pill-btn {
+    padding: 0.24rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .btn-icon-square {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Navigation chips aligned right under the compact 48px topbar */
+  .mechanics-nav-chips {
+    top: 48px;
+    padding: 0.35rem 0.85rem;
+    gap: 0.4rem;
+  }
+
+  .nav-tab-chip {
+    min-height: 30px;
+    padding: 0.22rem 0.65rem;
+    font-size: 0.74rem;
+    gap: 0.35rem;
+  }
+
+  /* Hero navigation adjustments on mobile */
+  .hero-top-nav {
+    padding: 0.5rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .brand-long-text {
+    display: none !important;
+  }
+
+  .react-bits-badge {
+    padding: 0.28rem 0.65rem;
+    gap: 0.45rem;
+    max-width: 58%;
+  }
+
+  .react-bits-shiny-text {
+    font-size: 0.68rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-top-nav .page-switch-btn {
+    padding: 0.28rem 0.6rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-return-hero .btn-return-label {
+    display: none;
+  }
+
+  .btn-return-hero {
+    padding: 0.3rem 0.5rem !important;
+  }
+
+  .brand-heading {
+    font-size: 0.82rem;
+  }
+}
+
+/* ==========================================================================
+   WORKSPACE GRID (COMFORTABLE FOR BOTH MOBILE & DESKTOP)
+   ========================================================================== */
+
+#section-forces,
+#section-canvas,
+#section-metrics,
+#section-table,
+#section-math {
+  scroll-margin-top: 110px;
+}
+
+@media (max-width: 768px) {
+  #section-forces,
+  #section-canvas,
+  #section-metrics,
+  #section-table,
+  #section-math {
+    scroll-margin-top: 92px;
+  }
+}
+
+.workspace-grid {
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+@media (max-width: 768px) {
+  .workspace-grid {
+    padding: 0.85rem 0.75rem;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .workspace-grid {
+    padding: 0.65rem 0.5rem;
+    gap: 0.85rem;
+  }
+}
+
+/* Top Interactive Simulation Area: Input Forces (Left) + Apparatus Canvas (Right) */
+.simulator-top-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+@media (max-width: 1079px) {
+  /* On mobile and tablets, place the Apparatus Viewport prominently at the top */
+  #section-canvas {
+    order: -1;
+  }
+  #section-forces {
+    order: 1;
+  }
+}
+
+@media (min-width: 1080px) {
+  .simulator-top-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(460px, 500px);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  #section-canvas {
+    position: sticky;
+    top: 114px;
+    order: 2;
+  }
+
+  /* DESKTOP MODE: UNHIDDEN, NON-SCROLLABLE FORCES SECTION */
+  #section-forces {
+    order: 1;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  #section-forces .forces-scroll-area {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.85rem !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+}
+
+@media (min-width: 1420px) {
+  .simulator-top-row {
+    grid-template-columns: minmax(0, 1.3fr) 530px;
+    gap: 1.75rem;
+  }
+}
+
+.mobile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-card-header {
+  padding: 0.85rem 1.15rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-title-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.badge-max-cap {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   VIEWPORT CANVAS & DIAGRAMS
+   ========================================================================== */
+
+.viewport-container {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.viewport-tabs-bar {
+  padding: 0.65rem 0.95rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 500px) {
+  .viewport-tabs-bar {
+    padding: 0.45rem 0.6rem;
+    gap: 0.4rem;
+  }
+  .view-btn-group {
+    width: 100%;
+    display: flex;
+  }
+  .view-sub-btn {
+    flex: 1 1 0;
+    min-height: 36px;
+    padding: 0.35rem 0.35rem;
+    font-size: 0.72rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .canvas-floating-tag#viewModeTag {
+    display: none;
+  }
+}
+
+.view-btn-group {
+  display: flex;
+  gap: 0.3rem;
+  background: var(--bg-base);
+  padding: 3px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+}
+
+.view-sub-btn {
+  min-height: 32px;
+  padding: 0.32rem 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.view-sub-btn.active {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.fixed-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background: var(--canvas-bg);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+@media (max-width: 480px) {
+  .fixed-canvas-box {
+    height: 340px;
+  }
+}
+
+@media (min-width: 600px) {
+  .fixed-canvas-box {
+    height: 440px;
+  }
+}
+
+.render-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvas-floating-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.85rem;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  background: rgba(0, 0, 0, 0.92);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-xs);
+}
+
+.canvas-hint-pill {
+  display: none !important;
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: center;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.92);
+  padding: 0.35rem 0.7rem;
+  border-radius: 5px;
+}
+
+.apparatus-action-bar {
+  padding: 0.65rem 0.95rem;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   METRICS & RING STATUS
+   ========================================================================== */
+
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .metrics-strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding: 1.15rem 1.35rem;
+  }
+}
+
+.metric-cell {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+
+
+.force-card.fixed-force {
+  border-left: 4px solid #f59e0b !important;
+  background: rgba(245, 158, 11, 0.04);
+}
+.force-card.resultant-force {
+  border-left: 4px solid #06b6d4 !important;
+  background: rgba(6, 182, 212, 0.04);
+}
+.touch-control-box.readonly-box {
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.28);
+  min-height: 98px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.readonly-display-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #22d3ee;
+  letter-spacing: -0.01em;
+  padding: 0.15rem 0;
+}
+.readonly-display-value.off-center {
+  color: var(--text-tertiary);
+  font-size: 1.0rem;
+}
+.readonly-subtext {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+.resultant-guidance-banner {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--radius-xs);
+  line-height: 1.45;
+  transition: all var(--transition-fast);
+}
+.resultant-guidance-banner.centered {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+}
+.resultant-guidance-banner.off-center {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+}
+.resultant-find-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #22d3ee;
+  background: rgba(6, 182, 212, 0.16);
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+.fixed-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+.fixed-angle-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  background: rgba(245, 158, 11, 0.06);
+  padding: 0.65rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  min-width: 0;
+}
+
+.metric-cell:hover {
+  border-color: var(--border-strong);
+}
+
+.metric-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.metric-data {
+  font-family: var(--font-mono);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.metric-subdata {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
+.ring-indicator-bar {
+  padding: 0.85rem 1.35rem;
+  background: var(--bg-base);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ring-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-xs);
+}
+
+.ring-badge.centered {
+  background: var(--accent-white);
+  color: var(--text-inverse);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.45);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ring-badge.centered.just-centered {
+  animation: pop-badge-scale 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop-badge-scale {
+  0% { transform: scale(0.88); box-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+  50% { transform: scale(1.12); box-shadow: 0 0 28px rgba(255, 255, 255, 0.85); }
+  100% { transform: scale(1); box-shadow: 0 0 16px rgba(255, 255, 255, 0.45); }
+}
+
+.ring-badge.offset {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+/* ==========================================================================
+   RING CENTERED — SIMPLE FLOATING BAR (LIVE) + BRIGHT RING HIGHLIGHT
+   ========================================================================== */
+
+:root { --ring-bright: #2dff8a; }
+
+.ring-toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: 9999999;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.15rem 0.6rem 0.8rem;
+  background: rgba(8, 12, 10, 0.92);
+  color: #ffffff;
+  border: 1px solid var(--accent-white);
+  border-radius: var(--radius-full);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 22px rgba(45, 255, 138, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -140%);
+  pointer-events: none;
+  transition: transform 0.16s ease-out, opacity 0.12s ease-out;
+  will-change: transform, opacity;
+}
+
+.ring-toast.show {
+  opacity: 1 !important;
+  transform: translate(-50%, 0) !important;
+  visibility: visible !important;
+}
+
+.ring-toast-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-white);
+  color: #00180a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .ring-toast {
+  background: rgba(255, 255, 255, 0.96);
+  color: #09090b;
+  border-color: #00b85c;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2), 0 0 18px rgba(0, 200, 100, 0.35);
+}
+
+[data-theme="light"] .ring-toast-icon { background: #00c764; color: #ffffff; }
+
+.ring-badge.centered {
+  background: var(--accent-white) !important;
+  color: #00180a !important;
+  box-shadow: 0 0 18px rgba(45, 255, 138, 0.6) !important;
+}
+
+@media (max-width: 600px) {
+  .ring-toast { top: 10px; font-size: 0.84rem; padding: 0.5rem 0.95rem 0.5rem 0.7rem; }
+}
+
+/* ==========================================================================
+   FORCE INPUTS GRID OF ROWS (UNHIDDEN, NON-SCROLLABLE)
+   ========================================================================== */
+
+.forces-scroll-area {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  padding: 0.85rem;
+  overflow: visible;
+  max-height: none;
+  height: auto;
+}
+
+@media (min-width: 680px) and (max-width: 1079px) {
+  .forces-scroll-area {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.force-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.force-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] .force-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+}
+
+.force-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.force-title-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.force-dot-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-white);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+}
+
+.force-live-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-remove-force {
+  min-height: 28px;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-remove-force:hover {
+  color: #ffffff;
+  border-color: var(--border-strong);
+}
+
+.force-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 540px) {
+  .force-controls-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.touch-control-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: var(--bg-input);
+  padding: 0.65rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.control-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ctrl-label {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.ctrl-readout {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.mobile-num-input {
+  width: 100%;
+  min-height: 38px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.35rem 0.6rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.mobile-num-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 1px var(--border-focus);
+}
+
+.stepper-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.btn-stepper {
+  min-height: 38px;
+  min-width: 0;
+  padding: 0.2rem 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #11111a;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform 0.1s ease;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn-stepper:hover {
+  background: #202030;
+  border-color: var(--border-strong);
+}
+
+.btn-stepper:active {
+  background: var(--accent-white);
+  color: var(--text-inverse);
+  transform: scale(0.94);
+}
+
+.mobile-slider {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-card);
+  border-radius: 4px;
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+.mobile-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-white);
+  cursor: pointer;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  transition: transform 0.1s ease;
+}
+
+.mobile-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.card-footer-buttons {
+  padding: 0.85rem 1.15rem;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card-footer-buttons .btn-action {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 540px) {
+  .card-footer-buttons {
+    padding: 0.75rem 0.65rem;
+    gap: 0.45rem;
+    flex-direction: column;
+  }
+  .card-footer-buttons .btn-action {
+    width: 100%;
+    min-height: 42px;
+    font-size: 0.82rem;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   OBSERVATION TABLE
+   ========================================================================== */
+
+.table-responsive-container {
+  padding: 0.85rem;
+  overflow-x: auto;
+}
+
+.obs-table-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-align: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+}
+
+.obs-table-grid th, .obs-table-grid td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.obs-table-grid th {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   STEP-BY-STEP DERIVATION
+   ========================================================================== */
+
+.derivation-steps-list {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border-left: 2px solid var(--border-strong);
+  padding-left: 1rem;
+}
+
+.step-tag-text {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+}
+
+.step-header-text {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.step-body-p {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.math-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  overflow-x: auto;
+  color: var(--text-primary);
+}
+
+.angle-interpretation-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.angle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.angle-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.angle-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.angle-val {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Print CSS */
+@media print {
+  #viewGetStarted, .mechanics-nav-chips, .card-footer-buttons, .btn-action, .topbar-actions, .page-switch-pill {
+    display: none !important;
+  }
+  body, #viewMechanics {
+    background: #ffffff !important;
+    color: #000000 !important;
+    display: block !important;
+  }
+  .fixed-canvas-box {
+    height: 400px !important;
+    border: 1px solid #000000 !important;
+    background: #ffffff !important;
+  }
+  .mobile-card {
+    border: 1px solid #000000 !important;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       PAGE 1: REACT BITS GET STARTED LANDING SCREEN (CLEAN, NO GRID LINES)
+       ========================================================================== -->
+  <section class="page-view active" id="viewGetStarted">
+    <!-- Interactive Vector Particle Mesh Background -->
+    <canvas id="heroParticlesCanvas"></canvas>
+
+    <!-- Top Navigation -->
+    <header class="hero-top-nav">
+      <div class="react-bits-badge">
+        <span class="react-bits-badge-dot"></span>
+        <span class="react-bits-shiny-text"><span class="brand-long-text">ENGINEERING MECHANICS • </span>VIRTUAL STATICS LAB</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:0.6rem;">
+        <div class="page-switch-pill">
+          <button class="page-switch-btn active" data-page-target="get-started">Get Started</button>
+          <button class="page-switch-btn" data-page-target="mechanics">Mechanics Lab</button>
+        </div>
+        <button id="heroThemeBtn" class="btn-icon-square" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Content -->
+    <div class="hero-content-wrapper">
+      <span class="hero-kicker">INTERACTIVE STATICS SIMULATOR</span>
+      <h1 class="hero-main-title">
+        <span>LAW OF POLYGON</span><br>
+        <span class="hero-title-accent">OF COPLANAR FORCES</span>
+      </h1>
+      <p class="hero-paragraph">
+        Interactive Universal Force Table Apparatus &amp; Tip-to-Tail Vector Polygon Engine. Drag frictionless pulleys around the circular rim, resolve coplanar components, balance the floating ring pivot pin, and observe head-to-tail polygon closure in real time (Max load: 1 kN / 1 kgms).
+      </p>
+
+      <!-- React Bits Spotlight Bento Grid -->
+      <div class="hero-bento-grid">
+        <div class="spotlight-card">
+          <div class="spotlight-card-top">
+            <span class="spotlight-icon-wrap">⚙️</span>
+            <span class="spotlight-badge">360° APPARATUS</span>
+          </div>
+          <h3 class="spotlight-title">Universal Force Table</h3>
+          <p class="spotlight-desc">Rotatable frictionless pulleys on graduated circular rim with live floating ring centering physics.</p>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-card-top">
+            <span class="spotlight-icon-wrap">📐</span>
+            <span class="spotlight-badge">TIP-TO-TAIL</span>
+          </div>
+          <h3 class="spotlight-title">Vector Polygon Engine</h3>
+          <p class="spotlight-desc">Head-to-tail junction angle arcs, auto-scaled fixed window, and graphical closing side verification.</p>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-card-top">
+            <span class="spotlight-icon-wrap">⚡</span>
+            <span class="spotlight-badge">MAX 1 kN / 1 kg</span>
+          </div>
+          <h3 class="spotlight-title">Rectangular Resolution</h3>
+          <p class="spotlight-desc">Strict positive angles (0°–360°), component sums (&Sigma;Fx, &Sigma;Fy), Resultant R, and Balancing Equilibrant &theta;<sub>E</sub>.</p>
+        </div>
+      </div>
+
+      <!-- React Bits Shimmer CTA Button -->
+      <button id="btnLaunchLab" class="btn-launch-hero">
+        <span>GET STARTED • OPEN MECHANICS LAB</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <div style="display:flex; align-items:center; gap:0.4rem; font-family:var(--font-mono); font-size:0.75rem; color:var(--text-tertiary); margin-top:-0.4rem;">
+        <span>Interactive Force Table, Graphical Polygon, and Analytical Derivation</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="hero-footer-bar">
+      <span>ENGINEERING MECHANICS SIMULATION SYSTEM • COPLANAR STATICS</span>
+    </footer>
+  </section>
+
+  <!-- ==========================================================================
+       PAGE 2: MECHANICS SIMULATOR APP SHELL (BALANCED & COMFORTABLE GRID)
+       ========================================================================== -->
+  <section class="page-view" id="viewMechanics">
+    <!-- Sticky Top Bar -->
+    <header class="mechanics-topbar">
+      <div class="topbar-container">
+        <div class="brand-group">
+          <button id="btnReturnHero" class="btn-action btn-return-hero" title="Back to Get Started" aria-label="Back to Get Started">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span class="btn-return-label">Back</span>
+          </button>
+          <div class="brand-meta">
+            <h1 class="brand-heading">Force Table Lab</h1>
+            <span class="brand-subheading">Law of Polygon Simulator</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="page-switch-pill">
+            <button class="page-switch-btn" data-page-target="get-started">Get Started</button>
+            <button class="page-switch-btn active" data-page-target="mechanics">Mechanics Lab</button>
+          </div>
+          <div class="unit-pill-selector">
+            <button id="unitBtnGms" class="unit-pill-btn active" data-unit="gms">gms</button>
+            <button id="unitBtnN" class="unit-pill-btn" data-unit="N">N</button>
+          </div>
+          <button id="appThemeBtn" class="btn-icon-square" title="Toggle Theme" aria-label="Toggle Theme">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Navigation Chips -->
+    <nav class="mechanics-nav-chips">
+      <button class="nav-tab-chip active" data-section="section-forces">
+        <span>⚖️ Forces</span>
+      </button>
+      <button class="nav-tab-chip" data-section="section-canvas">
+        <span>⚙️ Apparatus</span>
+      </button>
+      <button class="nav-tab-chip" data-section="section-metrics">
+        <span>📊 Metrics</span>
+      </button>
+      <button class="nav-tab-chip" data-section="section-table">
+        <span>📋 Table</span>
+      </button>
+      <button class="nav-tab-chip" data-section="section-math">
+        <span>📝 Derivation</span>
+      </button>
+    </nav>
+
+    <!-- Main Workspace Grid -->
+    <main class="workspace-grid">
+      <!-- Simulator Interactive Top Row: Left is Forces Input Fields, Right is Virtual Apparatus Canvas -->
+      <div class="simulator-top-row">
+        <!-- Component 1 (Left Side): Coplanar Pulleys & Weights in a 2-Column Grid of Rows (Unhidden & Not Scrollable) -->
+        <section class="mobile-card" id="section-forces">
+          <div class="mobile-card-header">
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+              <span class="card-title-text">Coplanar Pulleys &amp; Weights</span>
+              <span class="badge-max-cap">Max: 1 kN / 1 kgms</span>
+            </div>
+            <button id="btnAddForce" class="btn-action btn-action-primary" style="min-height:34px; padding:0.25rem 0.75rem;">
+              <span>+ Add Force</span>
+            </button>
+          </div>
+
+          <!-- UNHIDDEN, NON-SCROLLABLE 2-COLUMN GRID OF FORCE ROWS IN DESKTOP MODE -->
+          <div class="forces-scroll-area" id="forcesListContainer">
+            <!-- Populated dynamically with live touch steppers & editable inputs -->
+          </div>
+
+          <div class="card-footer-buttons">
+            <button id="btnAutoBalance" class="btn-action" title="Automatically center the central ring at the pivot pin">
+              <span>⚡ Auto Ring Center</span>
+            </button>
+            <button id="btnRecordReading" class="btn-action btn-action-primary" title="Record current values to observation table">
+              <span>+ Record to Table</span>
+            </button>
+            <button id="btnResetForces" class="btn-action">
+              <span>↺ Reset</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Component 2 (Right Side): Apparatus Viewport Container with Canvas -->
+        <section class="viewport-container" id="section-canvas">
+          <div class="viewport-tabs-bar">
+            <div class="view-btn-group">
+              <button class="view-sub-btn active" data-view="apparatus">Virtual Force Table</button>
+              <button class="view-sub-btn" data-view="polygon">Vector Polygon</button>
+              <button class="view-sub-btn" data-view="space">Space Diagram</button>
+            </div>
+            <span class="canvas-floating-tag" id="viewModeTag" style="position:static;">PULLEYS ROTATABLE 0-360°</span>
+          </div>
+
+          <!-- Fixed Frame Canvas Box -->
+          <div class="fixed-canvas-box" id="canvasFrame">
+            <canvas id="mechCanvas" class="render-canvas"></canvas>
+            <div class="canvas-floating-tag" id="canvasTitleTag">VIRTUAL FORCE TABLE</div>
+            <div class="canvas-hint-pill" id="canvasHintTag">
+              💡 Touch &amp; drag pulleys to rotate • Tap [−]/[+] near any knob to adjust force directly
+            </div>
+          </div>
+
+          <div class="apparatus-action-bar">
+            <div style="display: flex; gap: 0.35rem;">
+              <button id="btnAnimPrev" class="btn-action" style="min-height:34px;">◀ Prev</button>
+              <button id="btnAnimPlay" class="btn-action btn-action-primary" style="min-height:34px;">
+                <span id="playBtnLabel">▶ Play Polygon</span>
+              </button>
+              <button id="btnAnimNext" class="btn-action" style="min-height:34px;">Next ▶</button>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-secondary); font-weight:600;" id="stepBadge">
+              All Active
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Component 3: Full-Width Telemetry & Resultant Analysis (Resultant, Fx, Fy, θ) -->
+      <section class="mobile-card" id="section-metrics" style="width: 100%;">
+        <div class="mobile-card-header">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <span class="card-title-text">Telemetry &amp; Resultant Analysis</span>
+            <span class="badge-max-cap">Real-Time Vectors</span>
+          </div>
+        </div>
+        <div class="metrics-strip">
+          <div class="metric-cell">
+            <span class="metric-lbl">&Sigma;F<sub>x</sub> (Applied W₁–W₄)</span>
+            <span class="metric-data" id="dispFx">0.00 <span style="font-size:0.75rem; font-weight:400;" data-unit-label>gms</span></span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-lbl">&Sigma;F<sub>y</sub> (Applied W₁–W₄)</span>
+            <span class="metric-data" id="dispFy">0.00 <span style="font-size:0.75rem; font-weight:400;" data-unit-label>gms</span></span>
+          </div>
+          <div class="metric-cell" id="cellResultant">
+            <span class="metric-lbl">Theoretical Resultant (R)</span>
+            <span class="metric-data" id="dispR">0.00 <span style="font-size:0.75rem; font-weight:400;" data-unit-label>gms</span></span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-lbl">Resultant &theta;<sub>R</sub> / Equilibrant &theta;<sub>E</sub></span>
+            <span class="metric-data" id="dispTheta">0.00°</span>
+          </div>
+        </div>
+        <div class="ring-indicator-bar">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <span style="font-family:var(--font-mono); font-size:0.76rem; font-weight:700; color:var(--text-secondary);">CENTRAL RING PIVOT PIN:</span>
+            <span class="ring-badge offset" id="ringBadge">RING OFF-CENTER</span>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-tertiary);" id="ringSubText">Law of Polygon: Resultant = unclosed gap of W₁–W₄. Adjust Equilibrant weight at 0° to center ring (% Error &lt; 5%).</span>
+        </div>
+      </section>
+
+      <!-- Bottom Wide Section: Observation Table -->
+      <section class="mobile-card" id="section-table">
+        <div class="mobile-card-header">
+          <span class="card-title-text">Observation Table</span>
+          <button id="btnClearTable" class="btn-action" style="min-height:30px; padding:0.2rem 0.6rem; font-size:0.74rem;">
+            <span>Clear Records</span>
+          </button>
+        </div>
+
+        <div class="table-responsive-container">
+          <table class="obs-table-grid">
+            <thead>
+              <tr>
+                <th>Reading</th>
+                <th>Applied Weights (W₁ to W₄)</th>
+                <th>Applied Angles (&theta;₁ to &theta;₄)</th>
+                <th>Practical Equilibrant (at 0°)</th>
+                <th>Theoretical Resultant (R &ang; &theta;<sub>R</sub>)</th>
+                <th>% Error (&lt; 5%)</th>
+                <th>Ring Equilibrium</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="obsTableContent">
+              <!-- Dynamically populated from user recordings -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bottom Wide Section: Step-by-Step Analytical Derivation -->
+      <section class="mobile-card" id="section-math">
+        <div class="mobile-card-header">
+          <span class="card-title-text">Step-by-Step Analytical Derivation</span>
+          <button id="btnPrintSheet" class="btn-action" style="min-height:30px; padding:0.2rem 0.6rem; font-size:0.74rem;">
+            <span>Print Sheet</span>
+          </button>
+        </div>
+
+        <div class="derivation-steps-list" id="derivationStepsList">
+          <!-- Dynamically populated steps: NO separate equilibrant section! Strictly positive angles! -->
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- Simple floating bar: shown live while the ring is centered -->
+  <div id="ringToast" class="ring-toast" role="status" aria-live="polite">
+    <span class="ring-toast-icon">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </span>
+    <span>Ring is centered</span>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT — TOUCH ENGINE & SYNCHRONIZED VECTOR SOLVER
+       ========================================================================== -->
+  <script>
+  (function () {
+    'use strict';
+
+    // Maximum input size: 1 kN (1000 N) or 1 kgms (1000 gms)
+    const MAX_ALLOWED_MAG = 1000;
+
+    // State
+    const state = {
+      currentPage: 'get-started', // 'get-started' or 'mechanics'
+      unit: 'gms',
+      forces: [
+        { id: 'eq', name: 'Equilibrant', magnitude: 200, angle: 0, isEquilibrant: true, isFixed: true },
+        { id: 'w1', name: 'W₁', magnitude: 160, angle: 70, isEquilibrant: false },
+        { id: 'w2', name: 'W₂', magnitude: 150, angle: 140, isEquilibrant: false },
+        { id: 'w3', name: 'W₃', magnitude: 140, angle: 210, isEquilibrant: false },
+        { id: 'w4', name: 'W₄', magnitude: 130, angle: 280, isEquilibrant: false },
+      ],
+      viewMode: 'apparatus',
+      animStep: -1,
+      isPlayingAnim: false,
+      animTimer: null,
+      recordedReadings: [],
+
+      // Dragging state on virtual table
+      draggingId: null,
+      tableCenterX: 0,
+      tableCenterY: 0,
+      tableRadius: 0,
+
+      // Ring equilibrium transition & notification state
+      wasEquilibrium: false,
+
+      // Direct +/- knob buttons state
+      knobButtons: {},
+      activeKnobBtn: null,
+      repeatTimer: null,
+      repeatInitialDelay: null,
+    };
+
+    // DOM References
+    const dom = {
+      viewGetStarted: document.getElementById('viewGetStarted'),
+      viewMechanics: document.getElementById('viewMechanics'),
+      btnLaunchLab: document.getElementById('btnLaunchLab'),
+      btnReturnHero: document.getElementById('btnReturnHero'),
+      heroThemeBtn: document.getElementById('heroThemeBtn'),
+      appThemeBtn: document.getElementById('appThemeBtn'),
+      unitBtnGms: document.getElementById('unitBtnGms'),
+      unitBtnN: document.getElementById('unitBtnN'),
+      forcesListContainer: document.getElementById('forcesListContainer'),
+      btnAddForce: document.getElementById('btnAddForce'),
+      btnAutoBalance: document.getElementById('btnAutoBalance'),
+      btnRecordReading: document.getElementById('btnRecordReading'),
+      btnResetForces: document.getElementById('btnResetForces'),
+      canvasFrame: document.getElementById('canvasFrame'),
+      mechCanvas: document.getElementById('mechCanvas'),
+      canvasTitleTag: document.getElementById('canvasTitleTag'),
+      canvasHintTag: document.getElementById('canvasHintTag'),
+      ringToast: document.getElementById('ringToast'),
+      viewModeTag: document.getElementById('viewModeTag'),
+      btnAnimPrev: document.getElementById('btnAnimPrev'),
+      btnAnimPlay: document.getElementById('btnAnimPlay'),
+      btnAnimNext: document.getElementById('btnAnimNext'),
+      playBtnLabel: document.getElementById('playBtnLabel'),
+      stepBadge: document.getElementById('stepBadge'),
+      dispFx: document.getElementById('dispFx'),
+      dispFy: document.getElementById('dispFy'),
+      dispR: document.getElementById('dispR'),
+      dispTheta: document.getElementById('dispTheta'),
+      dispThetaRSub: document.getElementById('dispThetaRSub'),
+      ringBadge: document.getElementById('ringBadge'),
+      cellResultant: document.getElementById('cellResultant'),
+      obsTableContent: document.getElementById('obsTableContent'),
+      btnClearTable: document.getElementById('btnClearTable'),
+      derivationStepsList: document.getElementById('derivationStepsList'),
+      btnPrintSheet: document.getElementById('btnPrintSheet'),
+      unitLabels: document.querySelectorAll('[data-unit-label]'),
+      navTabChips: document.querySelectorAll('.nav-tab-chip'),
+      viewSubBtns: document.querySelectorAll('.view-sub-btn'),
+      pageSwitchBtns: document.querySelectorAll('.page-switch-btn'),
+    };
+
+    const ctx = dom.mechCanvas.getContext('2d');
+
+    // Math utilities
+    const toRad = (d) => (d * Math.PI) / 180;
+    const toDeg = (r) => (r * 180) / Math.PI;
+    const normAngle = (d) => {
+      if (!isFinite(d)) return 0;
+      let a = d % 360;
+      return a < 0 ? a + 360 : a;
+    };
+
+    // Unit conversion factors (g = 9.80665 m/s²)
+    const GMS_PER_N = 1000 / 9.80665;
+    const N_PER_GMS = 9.80665 / 1000;
+
+    function convertMagnitude(val, fromUnit, toUnit) {
+      if (fromUnit === toUnit) return Math.min(MAX_ALLOWED_MAG, val);
+      let converted = val;
+      if (fromUnit === 'gms' && toUnit === 'N')   converted = parseFloat((val * N_PER_GMS).toFixed(4));
+      if (fromUnit === 'N'   && toUnit === 'gms') converted = parseFloat((val * GMS_PER_N).toFixed(2));
+      return Math.min(MAX_ALLOWED_MAG, converted);
+    }
+
+    // ==========================================================================
+    // PAGE NAVIGATION / ROUTING (SEPARATE GET STARTED & MECHANICS PAGES)
+    // ==========================================================================
+    function setPage(targetPage) {
+      state.currentPage = targetPage;
+
+      if (targetPage === 'mechanics') {
+        dom.viewGetStarted.classList.remove('active');
+        dom.viewMechanics.classList.add('active');
+        window.location.hash = '#mechanics';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        dom.pageSwitchBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.pageTarget === 'mechanics');
+        });
+
+        const solution = solveSystem();
+        requestAnimationFrame(() => {
+          renderCanvas();
+        });
+      } else {
+        setRingToast(false);
+        dom.viewMechanics.classList.remove('active');
+        dom.viewGetStarted.classList.add('active');
+        window.location.hash = '#get-started';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        dom.pageSwitchBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.pageTarget === 'get-started');
+        });
+      }
+    }
+
+    // ==========================================================================
+    // VECTOR CALCULATION ENGINE — LAW OF POLYGON OF FORCES (EQUILIBRANT AT 0°)
+    // ==========================================================================
+    function solveSystem() {
+      // Equilibrant force: strictly locked on 0°
+      const eqForce = state.forces.find(f => f.isEquilibrant || f.isFixed || f.id === 'eq') || state.forces[0];
+      if (eqForce) {
+        eqForce.name = 'Equilibrant';
+        eqForce.angle = 0; // Strictly locked on 0°
+        eqForce.isEquilibrant = true;
+        eqForce.isFixed = true;
+      }
+      const appliedForces = state.forces.filter(f => f !== eqForce);
+
+      let sumX = 0; // Horizontal sum of applied forces (W1..W4)
+      let sumY = 0; // Vertical sum of applied forces (W1..W4)
+      let netX = 0; // Total concurrent sum of ALL forces on central ring (including Equilibrant at 0°)
+      let netY = 0;
+
+      const breakdown = state.forces.map((f, i) => {
+        const isEq = (f === eqForce || !!f.isEquilibrant || !!f.isFixed || f.id === 'eq');
+        const angle = isEq ? 0 : f.angle;
+        f.angle = angle;
+        const rad = toRad(angle);
+        const fx = f.magnitude * Math.cos(rad);
+        const fy = f.magnitude * Math.sin(rad);
+
+        netX += fx;
+        netY += fy;
+
+        if (!isEq) {
+          sumX += fx;
+          sumY += fy;
+        }
+
+        return {
+          ...f,
+          name: isEq ? 'Equilibrant' : f.name,
+          angle,
+          index: i + 1,
+          rad,
+          fx,
+          fy,
+          isEquilibrant: isEq,
+        };
+      });
+
+      // Theoretical Resultant R of the applied forces (W1..W4)
+      const R = Math.hypot(sumX, sumY);
+
+      // Reference acute angle alpha = tan⁻¹(|ΣFy| / |ΣFx|)
+      let alpha = 0;
+      if (Math.abs(sumX) > 1e-9) {
+        alpha = toDeg(Math.atan(Math.abs(sumY) / Math.abs(sumX)));
+      } else {
+        alpha = 90;
+      }
+
+      // Resultant direction thetaR (strictly positive in [0°, 360°))
+      let thetaR = 0;
+      let quadrantName = 'Quadrant I';
+      let quadrantFormula = '\\theta_R = \\alpha';
+
+      if (R > 1e-4) {
+        if (sumX >= 0 && sumY >= 0) {
+          thetaR = alpha;
+          quadrantName = 'Quadrant I';
+          quadrantFormula = '\\theta_R = \\alpha';
+        } else if (sumX < 0 && sumY >= 0) {
+          thetaR = 180 - alpha;
+          quadrantName = 'Quadrant II';
+          quadrantFormula = '\\theta_R = 180^\\circ - \\alpha';
+        } else if (sumX < 0 && sumY < 0) {
+          thetaR = 180 + alpha;
+          quadrantName = 'Quadrant III';
+          quadrantFormula = '\\theta_R = 180^\\circ + \\alpha';
+        } else {
+          thetaR = 360 - alpha;
+          quadrantName = 'Quadrant IV';
+          quadrantFormula = '\\theta_R = 360^\\circ - \\alpha';
+        }
+      }
+      thetaR = normAngle(thetaR);
+
+      // Theoretical Balancing Equilibrant E (equal in magnitude to R, opposite in direction: thetaE = thetaR + 180°)
+      const E = R;
+      const thetaE = normAngle(thetaR + 180);
+
+      // Practical Equilibrant weight Weq at locked angle 0°
+      const Weq = eqForce ? eqForce.magnitude : 0;
+      const thetaEq = 0;
+
+      // Verification: Percentage error between practical Equilibrant and theoretical Resultant R
+      const percentError = R > 1e-4 ? (Math.abs(Weq - R) / R) * 100 : (Weq === 0 ? 0 : 100);
+
+      // Direction error between practical Equilibrant angle (0°) and theoretical equilibrant direction (thetaE)
+      const angleDiff = Math.min(
+        Math.abs(normAngle(thetaEq - thetaE)),
+        360 - Math.abs(normAngle(thetaEq - thetaE))
+      );
+
+      // Net unbalance on the central ring
+      const netR = Math.hypot(netX, netY);
+
+      // Equilibrium condition: ring is centered when net unbalance is within clearance
+      // (or percentage error < 5% and angle error <= 5°)
+      const eqThreshold = state.unit === 'N' ? 0.08 : 8.0;
+      const isEquilibrium = netR <= eqThreshold || (percentError < 5.0 && angleDiff <= 5.0);
+
+      // Tip-to-Tail Polygon Vertices:
+      // Applied forces: O -> A -> B -> C -> D
+      // Closing side Equilibrant (at 0°): D -> E (reaches O when balanced)
+      const polygonVertices = [{ x: 0, y: 0, label: 'O' }];
+      let cx = 0, cy = 0;
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+      const orderedForces = [...appliedForces, eqForce];
+      orderedForces.forEach((f, idx) => {
+        const rad = toRad(f.isEquilibrant ? 0 : f.angle);
+        cx += f.magnitude * Math.cos(rad);
+        cy += f.magnitude * Math.sin(rad);
+        polygonVertices.push({
+          x: cx,
+          y: cy,
+          label: letters[idx % letters.length],
+          force: f,
+        });
+      });
+
+      return {
+        breakdown,
+        appliedForces,
+        eqForce,
+        W5: Weq,
+        Weq,
+        theta5: 0,
+        thetaEq: 0,
+        sumX,
+        sumY,
+        netX,
+        netY,
+        netR,
+        R,
+        alpha,
+        thetaR,
+        quadrantName,
+        quadrantFormula,
+        E,
+        thetaE,
+        percentError,
+        angleDiff,
+        eqThreshold,
+        isEquilibrium,
+        polygonVertices,
+      };
+    }
+
+    // ==========================================================================
+    // REAL-TIME SYNCHRONIZED INPUT CONTROLS UPDATE
+    // ==========================================================================
+    function syncCardInputs(forceId) {
+      const f = state.forces.find(item => item.id === forceId);
+      if (!f) return;
+
+      if (f.isResultantToFind) {
+        updateF5ReadonlyCard(solveSystem());
+        return;
+      }
+
+      const readoutMag = document.getElementById(`readout-mag-${f.id}`);
+      const numMag     = document.getElementById(`num-mag-${f.id}`);
+      const sliderMag  = document.getElementById(`slider-mag-${f.id}`);
+
+      const readoutAng = document.getElementById(`readout-ang-${f.id}`);
+      const numAng     = document.getElementById(`num-ang-${f.id}`);
+      const sliderAng  = document.getElementById(`slider-ang-${f.id}`);
+      const liveBadge  = document.getElementById(`live-badge-${f.id}`);
+
+      const isEq = !!f.isEquilibrant || f.id === 'eq' || f.isFixed;
+      if (isEq) f.angle = 0;
+
+      const magPrecision = state.unit === 'N' ? 2 : 1;
+      const magStr = parseFloat(f.magnitude.toFixed(magPrecision));
+      const angStr = isEq ? '0.0' : parseFloat(f.angle.toFixed(1));
+
+      if (readoutMag) readoutMag.textContent = `${magStr} ${state.unit}`;
+      if (numMag && document.activeElement !== numMag)  numMag.value  = magStr;
+      if (sliderMag && document.activeElement !== sliderMag) sliderMag.value = magStr;
+
+      if (readoutAng) readoutAng.textContent = `${angStr}°`;
+      if (numAng && document.activeElement !== numAng)  numAng.value  = angStr;
+      if (sliderAng && document.activeElement !== sliderAng) sliderAng.value = angStr;
+
+      if (liveBadge) liveBadge.textContent = `${Math.round(magStr)} ${state.unit} @ ${angStr}°`;
+    }
+
+    function syncAllCardInputs() {
+      state.forces.forEach(f => syncCardInputs(f.id));
+    }
+
+    // ==========================================================================
+    // CANVAS RENDERER & TOUCH DRAGGABLE APPARATUS
+    // ==========================================================================
+    function renderCanvas() {
+      if (state.currentPage !== 'mechanics') return;
+      const w = dom.canvasFrame.clientWidth;
+      const h = dom.canvasFrame.clientHeight;
+      if (w < 20 || h < 20) return;
+      const dpr = window.devicePixelRatio || 1;
+
+      if (dom.mechCanvas.width !== w * dpr || dom.mechCanvas.height !== h * dpr) {
+        dom.mechCanvas.width = w * dpr;
+        dom.mechCanvas.height = h * dpr;
+      }
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset any residual transforms
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const solution = solveSystem();
+      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+
+      if (state.viewMode === 'apparatus') {
+        drawVirtualApparatus(ctx, solution, w, h, isDark);
+      } else if (state.viewMode === 'polygon') {
+        drawForcePolygon(ctx, solution, w, h, isDark);
+      } else {
+        drawSpaceDiagram(ctx, solution, w, h, isDark);
+      }
+
+      ctx.restore();
+    }
+
+        // A. Draw Realistic Virtual Force Table Apparatus
+    function drawVirtualApparatus(ctx, solution, w, h, isDark) {
+      const { breakdown, appliedForces, f5, sumX, sumY, netX, netY, netR, R, thetaR, thetaE, alpha, isEquilibrium } = solution;
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const isMobile = w < 500;
+      const radius = Math.min(w, h) * (isMobile ? 0.31 : 0.38);
+
+      state.tableCenterX = cx;
+      state.tableCenterY = cy;
+      state.tableRadius = radius;
+      state.knobButtons = {};
+
+      // 1. Subtle lab tabletop ambient lighting gradient
+      const bgGrad = ctx.createRadialGradient(cx, cy, radius * 0.25, cx, cy, radius * 1.55);
+      if (isDark) {
+        bgGrad.addColorStop(0, '#0d1017');
+        bgGrad.addColorStop(0.65, '#05070a');
+        bgGrad.addColorStop(1, '#000000');
+      } else {
+        bgGrad.addColorStop(0, '#ffffff');
+        bgGrad.addColorStop(0.65, '#edf2f7');
+        bgGrad.addColorStop(1, '#e2e8f0');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Realistic Table Cast Drop Shadow onto bench
+      ctx.save();
+      ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.85)' : 'rgba(0, 0, 0, 0.26)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 10;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 2, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? '#141822' : '#cbd5e1';
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Realistic Machined Metallic Table Outer Rim (Beveled Chamfer)
+      ctx.save();
+      const rimGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+      if (isDark) {
+        rimGrad.addColorStop(0, '#3e4452');
+        rimGrad.addColorStop(0.25, '#222630');
+        rimGrad.addColorStop(0.5, '#353a47');
+        rimGrad.addColorStop(0.75, '#1e2129');
+        rimGrad.addColorStop(1, '#15171d');
+      } else {
+        rimGrad.addColorStop(0, '#f1f5f9');
+        rimGrad.addColorStop(0.25, '#cbd5e1');
+        rimGrad.addColorStop(0.5, '#e2e8f0');
+        rimGrad.addColorStop(0.75, '#94a3b8');
+        rimGrad.addColorStop(1, '#64748b');
+      }
+      ctx.fillStyle = rimGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer rim edge highlight stroke
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.38)' : 'rgba(0, 0, 0, 0.35)';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // Inner beveled rim boundary
+      const dialRadius = radius - 24;
+      ctx.strokeStyle = isDark ? 'rgba(0, 0, 0, 0.65)' : 'rgba(0, 0, 0, 0.25)';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.arc(cx, cy, dialRadius + 0.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 4. Circular Face Plate (Dial Face)
+      const faceGrad = ctx.createRadialGradient(cx, cy, 6, cx, cy, dialRadius);
+      if (isDark) {
+        faceGrad.addColorStop(0, '#161922');
+        faceGrad.addColorStop(0.55, '#0f1118');
+        faceGrad.addColorStop(1, '#080a0e');
+      } else {
+        faceGrad.addColorStop(0, '#ffffff');
+        faceGrad.addColorStop(0.55, '#f4f6fa');
+        faceGrad.addColorStop(1, '#e5ebf3');
+      }
+      ctx.fillStyle = faceGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, dialRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Concentric machining groove circles
+      [0.32, 0.55, 0.78, 0.96].forEach(factor => {
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.06)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, dialRadius * factor, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Crosshair reference axes (0°-180° and 90°-270°)
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx - dialRadius + 6, cy);
+      ctx.lineTo(cx + dialRadius - 6, cy);
+      ctx.moveTo(cx, cy - dialRadius + 6);
+      ctx.lineTo(cx + dialRadius - 6, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Axis direction indicators
+      ctx.font = '700 8.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.35)' : 'rgba(0, 0, 0, 0.4)';
+      ctx.fillText('+X (0°)', cx + dialRadius - 46, cy - 5);
+      ctx.fillText('+Y (90°)', cx + 5, cy - dialRadius + 16);
+      ctx.fillText('-X (180°)', cx - dialRadius + 8, cy - 5);
+      ctx.fillText('-Y (270°)', cx + 5, cy + dialRadius - 10);
+
+      // 5. 360-Degree High-Precision Graduated Circular Scale on Rim
+      for (let deg = 0; deg < 360; deg++) {
+        const rad = -toRad(deg);
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+
+        const is30 = deg % 30 === 0;
+        const is10 = deg % 10 === 0;
+        const is5 = deg % 5 === 0;
+
+        let tickLen = 4;
+        let strokeW = 0.8;
+        let strokeCol = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.20)';
+
+        if (is10) {
+          tickLen = is30 ? 14 : 10;
+          strokeW = is30 ? 2.0 : 1.4;
+          strokeCol = isDark ? (is30 ? '#ffffff' : 'rgba(255,255,255,0.78)') : (is30 ? '#000000' : 'rgba(0,0,0,0.68)');
+        } else if (is5) {
+          tickLen = 7;
+          strokeW = 1.0;
+          strokeCol = isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.38)';
+        }
+
+        if (deg === 0) {
+          strokeCol = '#f59e0b';
+          strokeW = 2.6;
+          tickLen = 16;
+        }
+
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = strokeW;
+        ctx.beginPath();
+        ctx.moveTo(cx + (radius - 2 - tickLen) * cos, cy + (radius - 2 - tickLen) * sin);
+        ctx.lineTo(cx + (radius - 2) * cos, cy + (radius - 2) * sin);
+        ctx.stroke();
+
+        // Text labels every 30°
+        if (is30 && radius > 110) {
+          ctx.font = deg === 0 ? '700 10.5px "JetBrains Mono", monospace' : '600 9px "JetBrains Mono", monospace';
+          ctx.fillStyle = deg === 0 ? '#f59e0b' : (isDark ? '#e4e4e7' : '#27272a');
+          const textR = radius - 20;
+          const tx = cx + textR * cos;
+          const ty = cy + textR * sin;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`${deg}°`, tx, ty);
+        }
+      }
+
+      // 6. Central Pedestal Flange / Mounting Collar
+      const flangeR = 24;
+      const flangeGrad = ctx.createRadialGradient(cx - 3, cy - 3, 2, cx, cy, flangeR);
+      flangeGrad.addColorStop(0, isDark ? '#475569' : '#e2e8f0');
+      flangeGrad.addColorStop(0.7, isDark ? '#1e293b' : '#94a3b8');
+      flangeGrad.addColorStop(1, isDark ? '#0f172a' : '#64748b');
+      ctx.fillStyle = flangeGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, flangeR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.2)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // 4 Hex Socket Screws around the central flange
+      for (let a = 45; a < 360; a += 90) {
+        const sRad = toRad(a);
+        const sx = cx + 16 * Math.cos(sRad);
+        const sy = cy + 16 * Math.sin(sRad);
+        ctx.fillStyle = isDark ? '#0f172a' : '#475569';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = isDark ? '#64748b' : '#cbd5e1';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      ctx.restore(); // Restore outer rim context
+
+      // Central Pivot Pin & Floating Ring Displacement
+      const pinRadius = 5.5;
+      const ringInnerRadius = 13;
+      const ringOuterRadius = 19;
+      const maxShift = ringInnerRadius - pinRadius - 0.5;
+
+      let shiftX = 0;
+      let shiftY = 0;
+      if (!isEquilibrium && netR > 0.0001) {
+        const effectiveRInGms = state.unit === 'N' ? (netR * 1000) / 9.80665 : netR;
+        const shiftScale = Math.min(maxShift, effectiveRInGms * 0.045);
+        shiftX = (netX / netR) * shiftScale;
+        shiftY = -(netY / netR) * shiftScale;
+      }
+
+      const ringCenterX = cx + shiftX;
+      const ringCenterY = cy + shiftY;
+
+      // 7. Draw Strings, Pulleys, and Weights for all applied forces
+      breakdown.forEach((f) => {
+        const rad = -toRad(f.angle);
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+
+        const px = cx + radius * cos;
+        const py = cy + radius * sin;
+
+        const knotX = ringCenterX + ringOuterRadius * cos;
+        const knotY = ringCenterY + ringOuterRadius * sin;
+
+        // A. Braided Thread / String
+        ctx.save();
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.92)' : 'rgba(30, 41, 59, 0.95)';
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(knotX, knotY);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+
+        // Small brass tie knot on the ring
+        ctx.fillStyle = '#b45309';
+        ctx.beginPath();
+        ctx.arc(knotX, knotY, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // B. Clamp-on Pulley Assembly on the rim
+        const clampW = 16;
+        const clampH = 12;
+        const clampDist = radius - 4;
+        const clX = cx + clampDist * cos;
+        const clY = cy + clampDist * sin;
+
+        ctx.save();
+        ctx.translate(clX, clY);
+        ctx.rotate(rad);
+
+        // C-clamp body
+        ctx.fillStyle = isDark ? '#262933' : '#475569';
+        ctx.strokeStyle = isDark ? '#4b5263' : '#1e293b';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(-clampW / 2, -clampH / 2, clampW, clampH, 2.5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Clamping thumb screw knob
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(-clampW / 2 - 3, -2.5, 3, 5);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.strokeRect(-clampW / 2 - 3, -2.5, 3, 5);
+        ctx.restore();
+
+        // Pulley Wheel extending just beyond rim
+        const wheelR = isMobile ? 7.5 : 8.5;
+        const wheelDist = radius + (isMobile ? 5 : 6);
+        const wx = cx + wheelDist * cos;
+        const wy = cy + wheelDist * sin;
+
+        const isDragging = state.draggingId === f.id;
+        const isEq = !!f.isEquilibrant;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+
+        const wheelGrad = ctx.createRadialGradient(wx - 2, wy - 2, 1, wx, wy, wheelR);
+        if (isEq) {
+          wheelGrad.addColorStop(0, '#a5f3fc');
+          wheelGrad.addColorStop(0.6, '#06b6d4');
+          wheelGrad.addColorStop(1, '#0e7490');
+        } else if (isDragging) {
+          wheelGrad.addColorStop(0, '#ffffff');
+          wheelGrad.addColorStop(0.6, '#38bdf8');
+          wheelGrad.addColorStop(1, '#0284c7');
+        } else {
+          wheelGrad.addColorStop(0, isDark ? '#e2e8f0' : '#ffffff');
+          wheelGrad.addColorStop(0.5, isDark ? '#64748b' : '#94a3b8');
+          wheelGrad.addColorStop(1, isDark ? '#334155' : '#475569');
+        }
+        ctx.fillStyle = wheelGrad;
+        ctx.beginPath();
+        ctx.arc(wx, wy, wheelR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.strokeStyle = isEq ? '#22d3ee' : (isDark ? '#cbd5e1' : '#334155');
+        ctx.lineWidth = isEq ? 2.0 : 1.5;
+        ctx.beginPath();
+        ctx.arc(wx, wy, wheelR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = isDark ? '#0f172a' : '#1e293b';
+        ctx.beginPath();
+        ctx.arc(wx, wy, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // String continuation to weight hanger
+        const hangDist = radius + (isMobile ? 26 : 38);
+        const hx = cx + hangDist * cos;
+        const hy = cy + hangDist * sin;
+
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.92)' : 'rgba(30, 41, 59, 0.95)';
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(wx, wy);
+        ctx.lineTo(hx, hy);
+        ctx.stroke();
+        ctx.restore();
+
+        // C. Realistic Hanging Slotted Weights & Hanger
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.rotate(rad);
+
+        ctx.strokeStyle = '#d4d4d8';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(10, 0);
+        ctx.stroke();
+
+        const effectiveMag = f.magnitude;
+        const numDiscs = Math.min(6, Math.max(2, Math.round(effectiveMag / 60) + 1));
+        const discWidth = isMobile ? 11 : 14;
+        const discThickness = isMobile ? 3.4 : 4.2;
+
+        for (let d = 0; d < numDiscs; d++) {
+          const discX = 8 + d * (discThickness + 1);
+          const discGrad = ctx.createLinearGradient(discX, -discWidth / 2, discX, discWidth / 2);
+          if (isEq) {
+            discGrad.addColorStop(0, '#cffafe');
+            discGrad.addColorStop(0.5, '#06b6d4');
+            discGrad.addColorStop(1, '#155e75');
+          } else {
+            discGrad.addColorStop(0, isDark ? '#e2e8f0' : '#ffffff');
+            discGrad.addColorStop(0.5, isDark ? '#94a3b8' : '#cbd5e1');
+            discGrad.addColorStop(1, isDark ? '#475569' : '#64748b');
+          }
+          ctx.fillStyle = discGrad;
+          ctx.beginPath();
+          ctx.roundRect(discX, -discWidth / 2, discThickness, discWidth, 1.2);
+          ctx.fill();
+          ctx.strokeStyle = isDark ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.3)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+
+          ctx.fillStyle = isDark ? '#090b10' : '#334155';
+          ctx.fillRect(discX + 1, -1.2, discThickness - 2, 2.4);
+        }
+        ctx.restore();
+
+        // D. Force Weight Tag & Equilibrant Badge
+        ctx.save();
+        const tagDist = radius + (isMobile ? 48 : 62);
+        const tx = cx + tagDist * cos;
+        const ty = cy + tagDist * sin;
+
+        ctx.font = isMobile ? '700 8.5px "JetBrains Mono", monospace' : '700 9.5px "JetBrains Mono", monospace';
+        const tagText = `${f.name}: ${Math.round(f.magnitude)} ${state.unit}`;
+        const tagW = ctx.measureText(tagText).width + (isEq ? (isMobile ? 14 : 20) : (isMobile ? 10 : 14));
+        const tagH = isEq ? (isMobile ? 24 : 28) : (isMobile ? 16 : 19);
+
+        ctx.shadowColor = 'rgba(0,0,0,0.65)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 2;
+
+        ctx.fillStyle = isEq ? 'rgba(4, 24, 30, 0.95)' : (isDark ? 'rgba(8, 10, 16, 0.92)' : 'rgba(255, 255, 255, 0.95)');
+        ctx.strokeStyle = isEq ? '#06b6d4' : (isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.22)');
+        ctx.lineWidth = isEq ? 1.8 : 1.2;
+
+        ctx.beginPath();
+        ctx.roundRect(tx - tagW / 2, ty - tagH / 2, tagW, tagH, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = isEq ? '#22d3ee' : (isDark ? '#ffffff' : '#09090b');
+
+        if (isEq) {
+          ctx.fillText(tagText, tx, ty - (isMobile ? 4 : 5));
+          ctx.font = isMobile ? '700 7px "JetBrains Mono", monospace' : '700 7.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#22d3ee';
+          ctx.fillText('⚖️ EQUILIBRANT', tx, ty + (isMobile ? 5 : 6));
+        } else {
+          ctx.fillText(tagText, tx, ty);
+        }
+        ctx.restore();
+
+        // E. Direct +/- tactile buttons flanking the knob on apparatus
+        const btnDist = radius + (isMobile ? 5 : 7);
+        const tanX = -sin;
+        const tanY = cos;
+        const btnOffset = isMobile ? 18 : 21;
+        const btnR = isMobile ? 8.5 : 9.5;
+
+        const mX = cx + btnDist * cos - tanX * btnOffset;
+        const mY = cy + btnDist * sin - tanY * btnOffset;
+        const pX = cx + btnDist * cos + tanX * btnOffset;
+        const pY = cy + btnDist * sin + tanY * btnOffset;
+
+        state.knobButtons[f.id] = {
+          minus: { x: mX, y: mY, r: btnR },
+          plus:  { x: pX, y: pY, r: btnR }
+        };
+
+        const isMinusActive = state.activeKnobBtn && state.activeKnobBtn.forceId === f.id && state.activeKnobBtn.action === 'minus';
+        const isPlusActive  = state.activeKnobBtn && state.activeKnobBtn.forceId === f.id && state.activeKnobBtn.action === 'plus';
+
+        // Draw Minus Button [-]
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetY = 1;
+
+        ctx.beginPath();
+        ctx.arc(mX, mY, btnR, 0, Math.PI * 2);
+        if (isMinusActive) {
+          ctx.fillStyle = isEq ? '#22d3ee' : '#ffffff';
+        } else {
+          ctx.fillStyle = isEq ? (isDark ? '#082f49' : '#e0f2fe') : (isDark ? '#141824' : '#f1f5f9');
+        }
+        ctx.fill();
+
+        ctx.strokeStyle = isEq ? '#06b6d4' : (isDark ? 'rgba(255, 255, 255, 0.45)' : 'rgba(0, 0, 0, 0.45)');
+        ctx.lineWidth = isEq ? 1.6 : 1.3;
+        ctx.stroke();
+
+        ctx.strokeStyle = isMinusActive ? '#000000' : (isEq ? '#22d3ee' : (isDark ? '#ffffff' : '#09090b'));
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(mX - 4.2, mY);
+        ctx.lineTo(mX + 4.2, mY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw Plus Button [+]
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetY = 1;
+
+        ctx.beginPath();
+        ctx.arc(pX, pY, btnR, 0, Math.PI * 2);
+        if (isPlusActive) {
+          ctx.fillStyle = isEq ? '#22d3ee' : '#ffffff';
+        } else {
+          ctx.fillStyle = isEq ? (isDark ? '#082f49' : '#e0f2fe') : (isDark ? '#141824' : '#f1f5f9');
+        }
+        ctx.fill();
+
+        ctx.strokeStyle = isEq ? '#06b6d4' : (isDark ? 'rgba(255, 255, 255, 0.45)' : 'rgba(0, 0, 0, 0.45)');
+        ctx.lineWidth = isEq ? 1.6 : 1.3;
+        ctx.stroke();
+
+        ctx.strokeStyle = isPlusActive ? '#000000' : (isEq ? '#22d3ee' : (isDark ? '#ffffff' : '#09090b'));
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(pX - 4.2, pY);
+        ctx.lineTo(pX + 4.2, pY);
+        ctx.moveTo(pX, pY - 4.2);
+        ctx.lineTo(pX, pY + 4.2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 8. Central Vertical Steel Pivot Pin (realistic)
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetY = 2;
+      const pinGrad = ctx.createRadialGradient(cx - 1.8, cy - 1.8, 1, cx, cy, pinRadius);
+      pinGrad.addColorStop(0, '#ffffff');
+      pinGrad.addColorStop(0.4, isDark ? '#cbd5e1' : '#e2e8f0');
+      pinGrad.addColorStop(0.8, isDark ? '#64748b' : '#94a3b8');
+      pinGrad.addColorStop(1, isDark ? '#1e293b' : '#475569');
+      ctx.fillStyle = pinGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, pinRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isDark ? '#ffffff' : '#1e293b';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // 9. Central Floating Brass Ring (Glows when centered in equilibrium!)
+      ctx.save();
+      if (isEquilibrium) {
+        // Luminous emerald glow when ring is centered!
+        ctx.shadowColor = '#2dff8a';
+        ctx.shadowBlur = 24;
+      } else {
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 6;
+      }
+
+      ctx.beginPath();
+      ctx.arc(ringCenterX, ringCenterY, ringOuterRadius, 0, Math.PI * 2, false);
+      ctx.arc(ringCenterX, ringCenterY, ringInnerRadius, 0, Math.PI * 2, true);
+
+      const ringGrad = ctx.createLinearGradient(
+        ringCenterX - ringOuterRadius, ringCenterY - ringOuterRadius,
+        ringCenterX + ringOuterRadius, ringCenterY + ringOuterRadius
+      );
+      if (isEquilibrium) {
+        ringGrad.addColorStop(0, '#a7f3d0');
+        ringGrad.addColorStop(0.3, '#34d399');
+        ringGrad.addColorStop(0.7, '#10b981');
+        ringGrad.addColorStop(1, '#065f46');
+      } else {
+        ringGrad.addColorStop(0, '#fef08a');
+        ringGrad.addColorStop(0.3, '#eab308');
+        ringGrad.addColorStop(0.7, '#ca8a04');
+        ringGrad.addColorStop(1, '#854d0e');
+      }
+      ctx.fillStyle = ringGrad;
+      ctx.fill();
+
+      ctx.strokeStyle = isEquilibrium ? '#2dff8a' : '#fef08a';
+      ctx.lineWidth = isEquilibrium ? 2.6 : 1.6;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(ringCenterX, ringCenterY, ringInnerRadius, 0, Math.PI * 2);
+      ctx.strokeStyle = isEquilibrium ? '#059669' : '#713f12';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // 10. HIGHLIGHTED RESULTANT FORCE ARROW WHEN RING IS CENTERED
+      // Highlighted arrow representing the resultant force R pointing in its actual direction thetaR
+      if (isEquilibrium) {
+        ctx.save();
+        const resAngle = (typeof thetaR === "number" && !isNaN(thetaR)) ? thetaR : 0; // Actual calculated direction of Resultant from forces!
+        const resRad = -toRad(resAngle);
+
+        const startX = ringCenterX + ringOuterRadius * Math.cos(resRad);
+        const startY = ringCenterY + ringOuterRadius * Math.sin(resRad);
+        const arrowLen = radius * 0.82;
+        const endX = ringCenterX + arrowLen * Math.cos(resRad);
+        const endY = ringCenterY + arrowLen * Math.sin(resRad);
+
+        // Highlighted dashed line of action across the table
+        ctx.strokeStyle = 'rgba(255, 183, 3, 0.45)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ringCenterX, ringCenterY);
+        ctx.lineTo(ringCenterX + radius * Math.cos(resRad), ringCenterY + radius * Math.sin(resRad));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Highlighted Resultant Force Arrow Shaft (glowing vibrant amber/yellow highlight)
+        ctx.shadowColor = '#ffb703';
+        ctx.shadowBlur = 14;
+        ctx.strokeStyle = '#ffb703';
+        ctx.lineWidth = 3.6;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        // Highlighted Arrowhead pointing outward like a force vector
+        drawFixedArrowhead(ctx, startX, startY, endX, endY, 14, '#ffb703');
+
+        // Highlighted Resultant Force Tag
+        const tagText = `R (Resultant of applied forces): ${R.toFixed(2)} ${state.unit} @ ${resAngle.toFixed(1)}°`;
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        const tagW = ctx.measureText(tagText).width + 16;
+        const tagH = 22;
+        let tagX = endX + 16 * Math.cos(resRad);
+        let tagY = endY + 16 * Math.sin(resRad);
+
+        // Keep tag comfortably inside canvas
+        tagX = Math.max(tagW / 2 + 10, Math.min(w - tagW / 2 - 10, tagX));
+        tagY = Math.max(tagH / 2 + 10, Math.min(h - tagH / 2 - 10, tagY));
+
+        ctx.fillStyle = 'rgba(20, 14, 4, 0.95)';
+        ctx.strokeStyle = '#ffb703';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(tagX - tagW / 2, tagY - tagH / 2, tagW, tagH, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffb703';
+        ctx.fillText(tagText, tagX, tagY);
+
+        ctx.restore();
+      }
+    }
+
+    // B. Draw Vector Polygon (Tip-to-Tail)
+    function drawForcePolygon(ctx, solution, w, h, isDark) {
+      const { breakdown, polygonVertices, R, thetaR, thetaE, W5, theta5, percentError, isEquilibrium } = solution;
+
+      let minX = 0, maxX = 0, minY = 0, maxY = 0;
+      polygonVertices.forEach(v => {
+        minX = Math.min(minX, v.x);
+        maxX = Math.max(maxX, v.x);
+        minY = Math.min(minY, v.y);
+        maxY = Math.max(maxY, v.y);
+      });
+
+      const minSpan = state.unit === 'N' ? 0.2 : 20;
+      const spanX = Math.max(minSpan, maxX - minX);
+      const spanY = Math.max(minSpan, maxY - minY);
+      const pad = 70;
+
+      const availW = Math.max(30, w - pad * 2);
+      const availH = Math.max(30, h - pad * 2);
+      const autoScale = Math.min(availW / spanX, availH / spanY);
+
+      const midX = (minX + maxX) / 2;
+      const midY = (minY + maxY) / 2;
+      const ox = w / 2 - midX * autoScale;
+      const oy = h / 2 + midY * autoScale;
+
+      drawAxesGrid(ctx, ox, oy, w, h, isDark);
+
+      // Origin Point O (Start of 1st vector)
+      ctx.save();
+      ctx.fillStyle = isDark ? '#ffffff' : '#000000';
+      ctx.beginPath();
+      ctx.arc(ox, oy, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText('O (Origin)', ox - 18, oy + 18);
+      ctx.restore();
+
+      const total = breakdown.length;
+      const limit = (state.animStep === -1 || state.animStep >= total) ? total : state.animStep;
+
+      // Draw each vector tip-to-tail
+      for (let i = 0; i < limit; i++) {
+        const f = breakdown[i];
+        const v1 = polygonVertices[i];
+        const v2 = polygonVertices[i + 1];
+
+        const x1 = ox + v1.x * autoScale;
+        const y1 = oy - v1.y * autoScale;
+        const x2 = ox + v2.x * autoScale;
+        const y2 = oy - v2.y * autoScale;
+
+        const vdx = x2 - x1;
+        const vdy = y2 - y1;
+        const vLen = Math.hypot(vdx, vdy) || 1;
+        const perpX = -vdy / vLen;
+        const perpY =  vdx / vLen;
+        const labelSide = 19;
+
+        const isEqVector = f.isEquilibrant;
+
+        // Angle arc at start of vector
+        ctx.save();
+        ctx.strokeStyle = isEqVector ? 'rgba(6, 182, 212, 0.5)' : (isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.4)');
+        ctx.setLineDash([2, 2]);
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(x1 - 12, y1);
+        ctx.lineTo(x1 + 20, y1);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(x1, y1, 14, 0, -toRad(f.angle), true);
+        ctx.stroke();
+
+        const angTxt = `${f.angle.toFixed(1)}°`;
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        const angW = ctx.measureText(angTxt).width + 6;
+        const angLx = x1 + 16;
+        const angLy = y1 - 14;
+        ctx.fillStyle = isDark ? 'rgba(0,0,0,0.92)' : 'rgba(255,255,255,0.95)';
+        ctx.fillRect(angLx - 2, angLy - 10, angW, 13);
+        ctx.fillStyle = isEqVector ? '#22d3ee' : (isDark ? '#ffffff' : '#18181b');
+        ctx.fillText(angTxt, angLx, angLy);
+        ctx.restore();
+
+        // Vector arrow
+        ctx.save();
+        ctx.strokeStyle = isEqVector ? '#06b6d4' : (isDark ? '#ffffff' : '#18181b');
+        ctx.lineWidth = isEqVector ? 3.0 : 2.4;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawFixedArrowhead(ctx, x1, y1, x2, y2, 11, isEqVector ? '#06b6d4' : (isDark ? '#ffffff' : '#18181b'));
+
+        // Vertex dot
+        ctx.fillStyle = isEqVector ? '#06b6d4' : (isDark ? '#ffffff' : '#000000');
+        ctx.beginPath();
+        ctx.arc(x2, y2, 4.0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Vertex label
+        const vtxLblTxt = v2.label;
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        const vtxW = ctx.measureText(vtxLblTxt).width + 6;
+        const vtxLx = x2 + 7;
+        const vtxLy = y2 - 7;
+        ctx.fillStyle = isDark ? 'rgba(0,0,0,0.92)' : 'rgba(255,255,255,0.95)';
+        ctx.fillRect(vtxLx - 2, vtxLy - 11, vtxW, 14);
+        ctx.fillStyle = isEqVector ? '#22d3ee' : (isDark ? '#ffffff' : '#000000');
+        ctx.fillText(vtxLblTxt, vtxLx, vtxLy);
+
+        // Force Magnitude Label
+        const mx = (x1 + x2) / 2 + perpX * labelSide;
+        const my = (y1 + y2) / 2 + perpY * labelSide;
+        const magPr = state.unit === 'N' ? 2 : 1;
+        const lblTxt = `${f.name} = ${parseFloat(f.magnitude.toFixed(magPr))} ${state.unit}`;
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        const lblW = ctx.measureText(lblTxt).width + 8;
+        ctx.fillStyle = isDark ? 'rgba(0,0,0,0.92)' : 'rgba(255,255,255,0.95)';
+        ctx.fillRect(mx - lblW / 2, my - 11, lblW, 14);
+        ctx.fillStyle = isEqVector ? '#22d3ee' : (isDark ? '#ffffff' : '#18181b');
+        ctx.fillText(lblTxt, mx - lblW / 2 + 4, my);
+
+        ctx.strokeStyle = isEqVector ? 'rgba(6, 182, 212, 0.4)' : (isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.22)');
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo((x1 + x2) / 2, (y1 + y2) / 2);
+        ctx.lineTo(mx, my);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // Theoretical Resultant: Vector drawn across the unclosed gap from start of 1st vector (O)
+      // to the end of 4th vector (vertex D, or index 4)
+      const appliedCount = state.forces.filter(f => !f.isEquilibrant).length;
+      if (polygonVertices.length > appliedCount) {
+        const dVertex = polygonVertices[appliedCount];
+        const dxPos = ox + dVertex.x * autoScale;
+        const dyPos = oy - dVertex.y * autoScale;
+
+        // Unclosed gap line O -> D (Theoretical Resultant R_theo)
+        ctx.save();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.shadowColor = '#f59e0b';
+        ctx.shadowBlur = 8;
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(dxPos, dyPos);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        drawFixedArrowhead(ctx, ox, oy, dxPos, dyPos, 12, '#f59e0b');
+
+        const gmx = (ox + dxPos) / 2;
+        const gmy = (oy + dyPos) / 2;
+        const gapTxt = `Theoretical Resultant (Gap O→D): R = ${R.toFixed(1)} ${state.unit} @ ${thetaR.toFixed(1)}°`;
+        ctx.font = '700 10.5px "JetBrains Mono", monospace';
+        const gapW = ctx.measureText(gapTxt).width + 12;
+        ctx.fillStyle = 'rgba(20, 14, 4, 0.95)';
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(gmx - gapW / 2, gmy - 22, gapW, 18, 3);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fbbf24';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(gapTxt, gmx, gmy - 13);
+        ctx.restore();
+      }
+
+      // Banner badge in upper corner showing Law of Polygon Verification & % Error
+      ctx.save();
+      const badgeW = Math.min(w - 24, 440);
+      const badgeH = 34;
+      const bx = (w - badgeW) / 2;
+      const by = 12;
+
+      ctx.shadowColor = isEquilibrium ? '#10b981' : 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = isEquilibrium ? 14 : 4;
+      ctx.fillStyle = isEquilibrium ? 'rgba(6, 78, 59, 0.92)' : 'rgba(15, 23, 42, 0.92)';
+      ctx.strokeStyle = isEquilibrium ? '#10b981' : (percentError < 5.0 ? '#38bdf8' : '#f59e0b');
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, badgeW, badgeH, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '700 10.5px "JetBrains Mono", monospace';
+      if (isEquilibrium) {
+        ctx.fillStyle = '#6ee7b7';
+        ctx.fillText(`★ CLOSED FORCE POLYGON — Verified! % Error = ${percentError.toFixed(2)}% (< 5%)`, bx + badgeW / 2, by + badgeH / 2);
+      } else {
+        ctx.fillStyle = percentError < 5.0 ? '#7dd3fc' : '#fbbf24';
+        const eqMag = (typeof solution.Weq === 'number') ? solution.Weq : W5;
+        ctx.fillText(`Gap R = ${R.toFixed(1)} ${state.unit} | Equilibrant = ${eqMag.toFixed(1)} ${state.unit} | % Error = ${percentError.toFixed(2)}% ${percentError < 5 ? '(< 5% ✓)' : '(≥ 5%)'}`, bx + badgeW / 2, by + badgeH / 2);
+      }
+      ctx.restore();
+    }
+
+    // C. Draw Space Diagram
+    function drawSpaceDiagram(ctx, solution, w, h, isDark) {
+      const { breakdown, appliedForces, eqForce, W5, theta5, R, thetaR, percentError, isEquilibrium } = solution;
+
+      let maxMag = 100;
+      breakdown.forEach(f => { maxMag = Math.max(maxMag, f.magnitude); });
+      maxMag = Math.max(maxMag, R);
+
+      const ox = w / 2;
+      const oy = h / 2;
+      const scale = (Math.min(w, h) * 0.38) / maxMag;
+
+      drawAxesGrid(ctx, ox, oy, w, h, isDark);
+
+      ctx.save();
+      ctx.fillStyle = isDark ? '#ffffff' : '#000000';
+      ctx.beginPath();
+      ctx.arc(ox, oy, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText('O (Concurrent Center)', ox - 65, oy + 18);
+      ctx.restore();
+
+      breakdown.forEach((f) => {
+        const rad = -toRad(f.angle);
+        const len = f.magnitude * scale;
+        const ex = ox + len * Math.cos(rad);
+        const ey = oy + len * Math.sin(rad);
+
+        const udx = Math.cos(rad);
+        const udy = Math.sin(rad);
+
+        const isEq = f.isEquilibrant;
+
+        ctx.save();
+        if (isEq) {
+          ctx.strokeStyle = '#06b6d4';
+          ctx.lineWidth = 3.0;
+        } else {
+          ctx.strokeStyle = isDark ? '#ffffff' : '#18181b';
+          ctx.lineWidth = 2.3;
+        }
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+
+        const arrowCol = isEq ? '#06b6d4' : (isDark ? '#ffffff' : '#18181b');
+        drawFixedArrowhead(ctx, ox, oy, ex, ey, 10, arrowCol);
+
+        const magPr = state.unit === 'N' ? 2 : 1;
+        const lblTxt = `${f.name} = ${parseFloat(f.magnitude.toFixed(magPr))} ${state.unit} @ ${f.angle.toFixed(1)}°`;
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        const lblW = ctx.measureText(lblTxt).width + 8;
+        const lblH = 14;
+        const lx = ex + udx * 20;
+        const ly = ey + udy * 20;
+        ctx.fillStyle = isDark ? 'rgba(0,0,0,0.92)' : 'rgba(255,255,255,0.95)';
+        ctx.fillRect(lx - 2, ly - lblH + 4, lblW, lblH);
+        ctx.fillStyle = isEq ? '#22d3ee' : (isDark ? '#ffffff' : '#18181b');
+        ctx.fillText(lblTxt, lx + 2, ly);
+
+        const arcR = 22 + breakdown.indexOf(f) * 8;
+        ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.30)' : 'rgba(0,0,0,0.26)';
+        ctx.lineWidth = 1.1;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.arc(ox, oy, arcR, 0, rad, rad < 0 ? false : true);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.restore();
+      });
+
+      // Highlight Theoretical Resultant Vector in Space Diagram (dashed amber)
+      if (R > 0.1) {
+        const radR = -toRad(thetaR);
+        const lenR = R * scale;
+        const rx = ox + lenR * Math.cos(radR);
+        const ry = oy + lenR * Math.sin(radR);
+
+        ctx.save();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.shadowColor = '#f59e0b';
+        ctx.shadowBlur = isEquilibrium ? 14 : 6;
+        ctx.lineWidth = 2.8;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(rx, ry);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        drawFixedArrowhead(ctx, ox, oy, rx, ry, 12, '#f59e0b');
+        ctx.font = '700 10.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#fbbf24';
+        const resLabel = `Theoretical Resultant R: ${R.toFixed(1)} ${state.unit} @ ${thetaR.toFixed(1)}°`;
+        ctx.fillText(resLabel, rx + 10, ry - 6);
+        ctx.restore();
+      }
+    }
+
+    function drawAxesGrid(ctx, ox, oy, w, h, isDark) {
+      ctx.save();
+      const grid = 36;
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = ox % grid; x < w; x += grid) {
+        ctx.moveTo(x, 0); ctx.lineTo(x, h);
+      }
+      for (let y = oy % grid; y < h; y += grid) {
+        ctx.moveTo(0, y); ctx.lineTo(w, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.30)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, oy); ctx.lineTo(w, oy);
+      ctx.moveTo(ox, 0); ctx.lineTo(ox, h);
+      ctx.stroke();
+
+      ctx.font = '9.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = isDark ? '#a1a1aa' : '#52525b';
+      ctx.fillText('+X (0°)', w - 46, oy - 6);
+      ctx.fillText('+Y (90°)', ox + 6, 14);
+      ctx.restore();
+    }
+
+    function drawFixedArrowhead(ctx, fx, fy, tx, ty, len = 10, col = '#ffffff') {
+      const a = Math.atan2(ty - fy, tx - fx);
+      ctx.save();
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(tx - len * Math.cos(a - Math.PI / 7), ty - len * Math.sin(a - Math.PI / 7));
+      ctx.lineTo(tx - (len * 0.7) * Math.cos(a), ty - (len * 0.7) * Math.sin(a));
+      ctx.lineTo(tx - len * Math.cos(a + Math.PI / 7), ty - len * Math.sin(a + Math.PI / 7));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // ==========================================================================
+    // TOUCH / POINTER CONTROLS ON VIRTUAL APPARATUS
+    // ==========================================================================
+    function setupTouchApparatus() {
+      const canvas = dom.mechCanvas;
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top,
+        };
+      }
+
+      function findNearbyButton(x, y) {
+        if (state.viewMode !== 'apparatus' || !state.knobButtons) return null;
+        for (let f of state.forces) {
+          const btns = state.knobButtons[f.id];
+          if (!btns) continue;
+          if (Math.hypot(x - btns.minus.x, y - btns.minus.y) <= 14) {
+            return { force: f, action: 'minus' };
+          }
+          if (Math.hypot(x - btns.plus.x, y - btns.plus.y) <= 14) {
+            return { force: f, action: 'plus' };
+          }
+        }
+        return null;
+      }
+
+      function adjustForceMagnitude(force, direction) {
+        const step = state.unit === 'N' ? 1.0 : 10.0;
+        const delta = direction * step;
+        force.magnitude = parseFloat(Math.min(MAX_ALLOWED_MAG, Math.max(0, force.magnitude + delta)).toFixed(1));
+        syncCardInputs(force.id);
+        const card = document.getElementById(`force-card-${force.id}`);
+        if (card) updateCardStepperLabels(card, force.magnitude);
+        onStateChanged();
+      }
+
+      function findNearbyPulley(x, y) {
+        if (state.viewMode !== 'apparatus') return null;
+        for (let f of state.forces) {
+          const rad = -toRad(f.angle);
+          const px = state.tableCenterX + state.tableRadius * Math.cos(rad);
+          const py = state.tableCenterY + state.tableRadius * Math.sin(rad);
+          if (Math.hypot(x - px, y - py) < 32) return f;
+        }
+        return null;
+      }
+
+      function onStart(e) {
+        if (state.viewMode !== 'apparatus') return;
+        const pos = getCoords(e);
+
+        // 1. Check direct +/- buttons near knob
+        const btnHit = findNearbyButton(pos.x, pos.y);
+        if (btnHit) {
+          state.activeKnobBtn = { forceId: btnHit.force.id, action: btnHit.action };
+          adjustForceMagnitude(btnHit.force, btnHit.action === 'plus' ? 1 : -1);
+
+          if (state.repeatTimer) clearInterval(state.repeatTimer);
+          if (state.repeatInitialDelay) clearTimeout(state.repeatInitialDelay);
+
+          state.repeatInitialDelay = setTimeout(() => {
+            state.repeatTimer = setInterval(() => {
+              if (state.activeKnobBtn) {
+                const targetForce = state.forces.find(f => f.id === state.activeKnobBtn.forceId);
+                if (targetForce) {
+                  adjustForceMagnitude(targetForce, state.activeKnobBtn.action === 'plus' ? 1 : -1);
+                }
+              }
+            }, 80);
+          }, 300);
+
+          renderCanvas();
+          if (e.cancelable) e.preventDefault();
+          return;
+        }
+
+        // 2. Check pulley drag (Applied pulleys W₁–W₄ can rotate; Equilibrant is locked at 0°)
+        const p = findNearbyPulley(pos.x, pos.y);
+        if (p) {
+          if (p.isEquilibrant || p.isFixed || p.id === 'eq' || p.name === 'Equilibrant') {
+            dom.canvasHintTag.textContent = '🔒 Equilibrant is locked at 0.0° (use [−]/[+] buttons or inputs to adjust weight)';
+            if (e.cancelable) e.preventDefault();
+            return;
+          }
+          state.draggingId = p.id;
+          dom.canvasHintTag.textContent = `🎯 Rotating Pulley ${p.name} (${p.angle.toFixed(1)}°)...`;
+          if (e.cancelable) e.preventDefault();
+        }
+      }
+
+      function onMove(e) {
+        if (state.viewMode !== 'apparatus') return;
+        const pos = getCoords(e);
+
+        if (state.draggingId) {
+          const dx = pos.x - state.tableCenterX;
+          const dy = pos.y - state.tableCenterY;
+          let angle = normAngle(Math.round(toDeg(-Math.atan2(dy, dx)) * 2) / 2);
+          const force = state.forces.find(f => f.id === state.draggingId);
+          if (force && !force.isEquilibrant && !force.isFixed && force.id !== 'eq') {
+            force.angle = angle;
+            syncCardInputs(force.id);
+            onStateChanged();
+          }
+          if (e.cancelable) e.preventDefault();
+          return;
+        }
+
+        // Cursor style feedback
+        const btnHit = findNearbyButton(pos.x, pos.y);
+        if (btnHit) {
+          canvas.style.cursor = 'pointer';
+          return;
+        }
+        const p = findNearbyPulley(pos.x, pos.y);
+        if (p) {
+          if (p.isEquilibrant || p.isFixed || p.id === 'eq' || p.name === 'Equilibrant') {
+            canvas.style.cursor = 'not-allowed';
+            return;
+          }
+          canvas.style.cursor = 'grab';
+          return;
+        }
+        canvas.style.cursor = 'default';
+      }
+
+      function onEnd() {
+        if (state.repeatInitialDelay) clearTimeout(state.repeatInitialDelay);
+        if (state.repeatTimer) clearInterval(state.repeatTimer);
+        state.repeatInitialDelay = null;
+        state.repeatTimer = null;
+
+        if (state.activeKnobBtn) {
+          state.activeKnobBtn = null;
+          renderCanvas();
+        }
+        if (state.draggingId) {
+          state.draggingId = null;
+          dom.canvasHintTag.textContent = '💡 Touch & drag pulleys to rotate • Tap [−]/[+] near any knob to adjust force directly';
+        }
+      }
+
+      canvas.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+
+      canvas.addEventListener('touchstart', onStart, { passive: false });
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd);
+    }
+
+    // Steppers calibrated for max 1000 (1 kN / 1 kg)
+    function getAdaptiveSteps(mag) {
+      if (mag >= 200) return { sm: 25, lg: 100 };
+      return { sm: 10, lg: 50 };
+    }
+
+    function updateCardStepperLabels(card, mag) {
+      const steps = getAdaptiveSteps(mag);
+      const btnSubLg = card.querySelector('[data-step="mag-sub-lg"]');
+      const btnSubSm = card.querySelector('[data-step="mag-sub-sm"]');
+      const btnAddSm = card.querySelector('[data-step="mag-add-sm"]');
+      const btnAddLg = card.querySelector('[data-step="mag-add-lg"]');
+      if (btnSubLg) btnSubLg.textContent = `-${steps.lg}`;
+      if (btnSubSm) btnSubSm.textContent = `-${steps.sm}`;
+      if (btnAddSm) btnAddSm.textContent = `+${steps.sm}`;
+      if (btnAddLg) btnAddLg.textContent = `+${steps.lg}`;
+    }
+
+    // ==========================================================================
+    // FORCES INPUT LIST WITH LIVE SYNCHRONIZATION (MAX 1000)
+    // ==========================================================================
+    function updateEquilibrantCardInfo(solution) {
+      const { R, thetaR, thetaE, Weq, W5, percentError, isEquilibrium } = solution;
+      const eqVal = (typeof Weq === 'number') ? Weq : W5;
+      const banner = document.getElementById('eq-guidance-banner');
+      const targetR = document.getElementById('eq-target-r');
+      const targetTheta = document.getElementById('eq-target-theta');
+      const targetErr = document.getElementById('eq-target-err');
+      const eqF = state.forces.find(f => f.isEquilibrant || f.id === 'eq') || state.forces[0];
+      const eqCard = eqF ? document.getElementById(`force-card-${eqF.id}`) : null;
+
+      if (targetR) targetR.textContent = `${R.toFixed(2)} ${state.unit}`;
+      if (targetTheta) targetTheta.textContent = `${R.toFixed(1)} ${state.unit} @ 0°`;
+      if (targetErr) {
+        targetErr.textContent = `${percentError.toFixed(2)}%`;
+        targetErr.style.color = percentError < 5.0 ? '#10b981' : '#f59e0b';
+      }
+
+      if (banner) {
+        if (isEquilibrium) {
+          banner.className = 'resultant-guidance-banner centered';
+          banner.innerHTML = `✓ <strong>Ring Centered!</strong> Equilibrant (${eqVal.toFixed(1)} ${state.unit} @ 0.0°) balances Resultant R (${R.toFixed(1)} ${state.unit} @ ${thetaR.toFixed(1)}°). Percentage Error = <strong>${percentError.toFixed(2)}% (&lt; 5%)</strong>.`;
+        } else {
+          banner.className = 'resultant-guidance-banner off-center';
+          banner.innerHTML = `⚠️ <strong>Ring Off-Center:</strong> Unclosed gap (Resultant R) = <strong>${R.toFixed(1)} ${state.unit} @ ${thetaR.toFixed(1)}°</strong>. Adjust Equilibrant weight at locked 0° to balance the ring (Error &lt; 5%).`;
+        }
+      }
+
+      if (eqCard) {
+        if (isEquilibrium) {
+          eqCard.style.borderColor = '#10b981';
+          eqCard.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.25)';
+        } else {
+          eqCard.style.borderColor = '#06b6d4';
+          eqCard.style.boxShadow = '';
+        }
+      }
+    }
+
+    function renderForceInputs() {
+      dom.forcesListContainer.innerHTML = '';
+      const numStepMag = state.unit === 'N' ? 0.1 : 1;
+      const sliderStepMag = 1;
+      const sol = solveSystem();
+
+      state.forces.forEach((f, idx) => {
+        const isEq = !!f.isEquilibrant || f.id === 'eq' || f.isFixed;
+        if (isEq) {
+          f.name = 'Equilibrant';
+          f.angle = 0;
+          f.isEquilibrant = true;
+          f.isFixed = true;
+        }
+
+        const card = document.createElement('div');
+        let cardClass = 'force-card';
+        if (isEq) cardClass += ' resultant-force fixed-force';
+        card.className = cardClass;
+        card.id = `force-card-${f.id}`;
+        const steps = getAdaptiveSteps(f.magnitude);
+
+        let dotColorStyle = isEq ? 'background:#06b6d4; box-shadow:0 0 8px rgba(6,182,212,0.9);' : '';
+        let badgeHtml = isEq ? '<span class="force-live-badge" style="background:#082f49; color:#22d3ee; border-color:#06b6d4;">EQUILIBRANT</span>' : '';
+
+        card.innerHTML = `
+          <div class="force-card-header">
+            <div class="force-title-badge">
+              <span class="force-dot-indicator" style="${dotColorStyle}"></span>
+              <span>${f.name}</span>
+              ${badgeHtml}
+              <span class="force-live-badge" id="live-badge-${f.id}">${Math.round(f.magnitude)} ${state.unit} @ ${isEq ? '0.0' : f.angle.toFixed(1)}°</span>
+            </div>
+            ${(state.forces.length > 5 && !isEq) ? '<button class="btn-remove-force" data-action="delete">✕ Remove</button>' : ''}
+          </div>
+
+          ${isEq ? `
+          <div class="resultant-guidance-banner ${sol.isEquilibrium ? 'centered' : 'off-center'}" id="eq-guidance-banner">
+            🎯 <strong>Equilibrant:</strong> Permanently locked at 0.0°. Adjust slotted weight on this string to balance applied forces W₁–W₄ and center the ring.<br>
+            <span style="font-size:0.75rem; display:inline-block; margin-top:0.25rem;">
+              Target Resultant R = <strong id="eq-target-r">${sol.R.toFixed(1)} ${state.unit}</strong> |
+              Target Equilibrant = <strong id="eq-target-theta">${sol.R.toFixed(1)} ${state.unit} @ 0°</strong> |
+              % Error = <strong id="eq-target-err" style="color:${sol.percentError < 5 ? '#10b981' : '#f59e0b'};">${sol.percentError.toFixed(2)}%</strong>
+            </span>
+          </div>` : ''}
+
+          <div class="force-controls-grid">
+            <!-- Magnitude Stepper + Number Input + Slider (Max 1000) -->
+            <div class="touch-control-box">
+              <div class="control-label-row">
+                <span class="ctrl-label">${isEq ? 'Equilibrant Weight' : 'Slotted Weight'} (${state.unit})</span>
+                <span class="ctrl-readout" id="readout-mag-${f.id}">${f.magnitude} ${state.unit}</span>
+              </div>
+              <input type="number" min="0" max="${MAX_ALLOWED_MAG}" step="${numStepMag}" value="${f.magnitude}" class="mobile-num-input" id="num-mag-${f.id}">
+              <div class="stepper-row">
+                <button class="btn-stepper" data-step="mag-sub-lg">-${steps.lg}</button>
+                <button class="btn-stepper" data-step="mag-sub-sm">-${steps.sm}</button>
+                <button class="btn-stepper" data-step="mag-add-sm">+${steps.sm}</button>
+                <button class="btn-stepper" data-step="mag-add-lg">+${steps.lg}</button>
+              </div>
+              <input type="range" min="0" max="${MAX_ALLOWED_MAG}" step="${sliderStepMag}" value="${f.magnitude}" class="mobile-slider" id="slider-mag-${f.id}">
+            </div>
+
+            <!-- Angle Controls -->
+            <div class="touch-control-box">
+              <div class="control-label-row">
+                <span class="ctrl-label">${isEq ? 'Equilibrant Angle (&theta;°)' : 'Pulley Angle (&theta;°)'}</span>
+                <span class="ctrl-readout" id="readout-ang-${f.id}">${isEq ? '0.0' : f.angle.toFixed(1)}°</span>
+              </div>
+              ${isEq ? `
+              <div class="fixed-angle-box" style="display:flex; flex-direction:column; gap:0.35rem; padding:0.6rem 0.75rem; background:rgba(6,182,212,0.06); border:1px dashed rgba(6,182,212,0.3); border-radius:6px; margin-top:0.35rem;">
+                <span class="fixed-lock-badge" style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; font-weight:700; color:#22d3ee;">🔒 Locked at 0.0°</span>
+                <span style="color:#94a3b8; font-size:0.75rem;">Reference direction is permanently locked on 0.0° — only slotted weight can be adjusted.</span>
+              </div>
+              ` : `
+              <input type="number" min="0" max="360" step="0.5" value="${f.angle}" class="mobile-num-input" id="num-ang-${f.id}">
+              <div class="stepper-row">
+                <button class="btn-stepper" data-step="ang-sub5">-5°</button>
+                <button class="btn-stepper" data-step="ang-sub1">-1°</button>
+                <button class="btn-stepper" data-step="ang-add1">+1°</button>
+                <button class="btn-stepper" data-step="ang-add5">+5°</button>
+              </div>
+              <input type="range" min="0" max="359.5" step="0.5" value="${f.angle}" class="mobile-slider" id="slider-ang-${f.id}">
+              `}
+            </div>
+          </div>
+        `;
+
+        // Magnitude controls
+        const numMag = card.querySelector(`#num-mag-${f.id}`);
+        numMag.addEventListener('input', (e) => {
+          const raw = e.target.value;
+          if (raw === '' || raw === '-') return;
+          const val = Math.min(MAX_ALLOWED_MAG, Math.max(0, parseFloat(raw) || 0));
+          f.magnitude = val;
+          syncCardInputs(f.id);
+          updateCardStepperLabels(card, f.magnitude);
+          onStateChanged();
+        });
+
+        const sliderMag = card.querySelector(`#slider-mag-${f.id}`);
+        sliderMag.addEventListener('input', (e) => {
+          f.magnitude = Math.min(MAX_ALLOWED_MAG, parseFloat(e.target.value));
+          syncCardInputs(f.id);
+          updateCardStepperLabels(card, f.magnitude);
+          onStateChanged();
+        });
+
+        card.querySelector('[data-step="mag-sub-lg"]').addEventListener('click', () => {
+          const curSteps = getAdaptiveSteps(f.magnitude);
+          f.magnitude = parseFloat(Math.max(0, f.magnitude - curSteps.lg).toFixed(2));
+          syncCardInputs(f.id);
+          updateCardStepperLabels(card, f.magnitude);
+          onStateChanged();
+        });
+        card.querySelector('[data-step="mag-sub-sm"]').addEventListener('click', () => {
+          const curSteps = getAdaptiveSteps(f.magnitude);
+          f.magnitude = parseFloat(Math.max(0, f.magnitude - curSteps.sm).toFixed(2));
+          syncCardInputs(f.id);
+          updateCardStepperLabels(card, f.magnitude);
+          onStateChanged();
+        });
+        card.querySelector('[data-step="mag-add-sm"]').addEventListener('click', () => {
+          const curSteps = getAdaptiveSteps(f.magnitude);
+          f.magnitude = parseFloat(Math.min(MAX_ALLOWED_MAG, f.magnitude + curSteps.sm).toFixed(2));
+          syncCardInputs(f.id);
+          updateCardStepperLabels(card, f.magnitude);
+          onStateChanged();
+        });
+        card.querySelector('[data-step="mag-add-lg"]').addEventListener('click', () => {
+          const curSteps = getAdaptiveSteps(f.magnitude);
+          f.magnitude = parseFloat(Math.min(MAX_ALLOWED_MAG, f.magnitude + curSteps.lg).toFixed(2));
+          syncCardInputs(f.id);
+          updateCardStepperLabels(card, f.magnitude);
+          onStateChanged();
+        });
+
+        // Angle controls (only for movable applied forces)
+        if (!isEq) {
+          const numAng = card.querySelector(`#num-ang-${f.id}`);
+          if (numAng) {
+            numAng.addEventListener('input', (e) => {
+              const raw = e.target.value;
+              if (raw === '' || raw === '-') return;
+              const parsed = parseFloat(raw);
+              if (!isFinite(parsed)) return;
+              f.angle = normAngle(parsed);
+              syncCardInputs(f.id);
+              onStateChanged();
+            });
+            numAng.addEventListener('change', (e) => {
+              const parsed = parseFloat(e.target.value);
+              f.angle = isFinite(parsed) ? normAngle(parsed) : f.angle;
+              e.target.value = f.angle.toFixed(1);
+              syncCardInputs(f.id);
+              onStateChanged();
+            });
+          }
+
+          const sliderAng = card.querySelector(`#slider-ang-${f.id}`);
+          if (sliderAng) {
+            sliderAng.addEventListener('input', (e) => {
+              f.angle = parseFloat(e.target.value);
+              syncCardInputs(f.id);
+              onStateChanged();
+            });
+          }
+
+          const bSub5 = card.querySelector('[data-step="ang-sub5"]');
+          if (bSub5) bSub5.addEventListener('click', () => {
+            f.angle = normAngle(f.angle - 5);
+            syncCardInputs(f.id);
+            onStateChanged();
+          });
+          const bSub1 = card.querySelector('[data-step="ang-sub1"]');
+          if (bSub1) bSub1.addEventListener('click', () => {
+            f.angle = normAngle(f.angle - 1);
+            syncCardInputs(f.id);
+            onStateChanged();
+          });
+          const bAdd1 = card.querySelector('[data-step="ang-add1"]');
+          if (bAdd1) bAdd1.addEventListener('click', () => {
+            f.angle = normAngle(f.angle + 1);
+            syncCardInputs(f.id);
+            onStateChanged();
+          });
+          const bAdd5 = card.querySelector('[data-step="ang-add5"]');
+          if (bAdd5) bAdd5.addEventListener('click', () => {
+            f.angle = normAngle(f.angle + 5);
+            syncCardInputs(f.id);
+            onStateChanged();
+          });
+        }
+
+        const delBtn = card.querySelector('[data-action="delete"]');
+        if (delBtn) {
+          delBtn.addEventListener('click', () => {
+            state.forces.splice(idx, 1);
+            renderForceInputs();
+            onStateChanged();
+          });
+        }
+
+        dom.forcesListContainer.appendChild(card);
+      });
+
+      updateEquilibrantCardInfo(sol);
+    }
+
+    // ==========================================================================
+    // OBSERVATION TABLE (USER DRIVEN)
+    // ==========================================================================
+    function recordReading() {
+      const solution = solveSystem();
+      const num = state.recordedReadings.length + 1;
+
+      state.recordedReadings.push({
+        num,
+        forces: JSON.parse(JSON.stringify(state.forces)),
+        R: solution.R,
+        thetaR: solution.thetaR,
+        E: solution.E,
+        thetaE: solution.thetaE,
+        W5: solution.W5,
+        theta5: solution.theta5,
+        percentError: solution.percentError,
+        isEquilibrium: solution.isEquilibrium,
+      });
+
+      renderObservationTable();
+      const tableSection = document.getElementById('section-table');
+      if (tableSection) tableSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderObservationTable() {
+      dom.obsTableContent.innerHTML = '';
+
+      if (state.recordedReadings.length === 0) {
+        dom.obsTableContent.innerHTML = `
+          <tr>
+            <td colspan="8" style="color:var(--text-tertiary); padding:1.2rem;">
+              No recorded readings yet. Clamp pulleys W₁–W₄, apply weights, adjust Equilibrant weight at locked 0° to center the ring (&lt; 5% error), and tap <strong>"+ Record to Table"</strong>!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      state.recordedReadings.forEach((rec, idx) => {
+        const tr = document.createElement('tr');
+        const appliedList = rec.forces.filter(f => !f.isEquilibrant);
+        const eqF = rec.forces.find(f => f.isEquilibrant) || rec.forces[0];
+
+        const appWeightsStr = appliedList.map(f => `${f.name}:${Math.round(f.magnitude)}`).join(', ') + ` ${state.unit}`;
+        const appAnglesStr  = appliedList.map(f => `${f.name}:${f.angle.toFixed(1)}°`).join(', ');
+        const eqStr = eqF ? `${Math.round(eqF.magnitude)} ${state.unit} @ 0.0°` : `${Math.round(rec.Weq || rec.W5)} ${state.unit} @ 0.0°`;
+        const resStr = `<strong>${rec.R.toFixed(1)} ${state.unit} ∠ ${rec.thetaR.toFixed(1)}°</strong>`;
+        const errStr = `<span style="color:${rec.percentError < 5.0 ? '#10b981' : '#f59e0b'}; font-weight:700;">${rec.percentError.toFixed(2)}%</span>`;
+        const statusStr = rec.isEquilibrium ? '<span style="color:#10b981; font-weight:700;">✓ RING CENTERED</span>' : '<span style="color:#f59e0b;">OFF-CENTER</span>';
+
+        tr.innerHTML = `
+          <td><strong>#${rec.num}</strong></td>
+          <td style="text-align:left;">${appWeightsStr}</td>
+          <td style="text-align:left;">${appAnglesStr}</td>
+          <td>${eqStr}</td>
+          <td>${resStr}</td>
+          <td>${errStr}</td>
+          <td>${statusStr}</td>
+          <td>
+            <button class="btn-action" data-action="load" style="min-height:28px; padding:0.15rem 0.5rem; font-size:0.7rem;">Load</button>
+            <button class="btn-action" data-action="delete" style="min-height:28px; padding:0.15rem 0.5rem; font-size:0.7rem;">✕</button>
+          </td>
+        `;
+
+        tr.querySelector('[data-action="load"]').addEventListener('click', () => {
+          state.forces = JSON.parse(JSON.stringify(rec.forces));
+          renderForceInputs();
+          onStateChanged();
+        });
+
+        tr.querySelector('[data-action="delete"]').addEventListener('click', () => {
+          state.recordedReadings.splice(idx, 1);
+          renderObservationTable();
+        });
+
+        dom.obsTableContent.appendChild(tr);
+      });
+    }
+
+    // ==========================================================================
+    // STEP-BY-STEP DERIVATION
+    // ==========================================================================
+    function renderDerivation(solution) {
+      const { breakdown, appliedForces, eqForce, Weq, W5, sumX, sumY, netR, R, alpha, thetaR, quadrantName, quadrantFormula, E, thetaE, percentError, isEquilibrium, eqThreshold } = solution;
+      const eqVal = (typeof Weq === 'number') ? Weq : (eqForce ? eqForce.magnitude : W5);
+
+      const fxTerms = appliedForces.map(f => `${f.magnitude} \\cos(${f.angle.toFixed(1)}^\\circ)`).join(' + ');
+      const fyTerms = appliedForces.map(f => `${f.magnitude} \\sin(${f.angle.toFixed(1)}^\\circ)`).join(' + ');
+
+      const xDir = sumX >= 0 ? '(\\rightarrow)' : '(\\leftarrow)';
+      const yDir = sumY >= 0 ? '(\\uparrow)' : '(\\downarrow)';
+
+      let quadrantExplanation = '';
+      if (sumX < 0 && sumY < 0) {
+        quadrantExplanation = `Since both &Sigma;Fx &lt; 0 and &Sigma;Fy &lt; 0, the Resultant vector R lies in <strong>Quadrant III</strong>: &theta;<sub>R</sub> = 180° + &alpha; = 180° + ${alpha.toFixed(2)}° = <strong>${thetaR.toFixed(2)}°</strong>.`;
+      } else if (sumX < 0 && sumY >= 0) {
+        quadrantExplanation = `Since &Sigma;Fx &lt; 0 and &Sigma;Fy &ge; 0, the Resultant vector R lies in <strong>Quadrant II</strong>: &theta;<sub>R</sub> = 180° - &alpha; = 180° - ${alpha.toFixed(2)}° = <strong>${thetaR.toFixed(2)}°</strong>.`;
+      } else if (sumX >= 0 && sumY < 0) {
+        quadrantExplanation = `Since &Sigma;Fx &ge; 0 and &Sigma;Fy &lt; 0, the Resultant vector R lies in <strong>Quadrant IV</strong>: &theta;<sub>R</sub> = 360° - &alpha; = 360° - ${alpha.toFixed(2)}° = <strong>${thetaR.toFixed(2)}°</strong> (strictly positive standard angle).`;
+      } else {
+        quadrantExplanation = `Since both &Sigma;Fx &ge; 0 and &Sigma;Fy &ge; 0, the Resultant vector R lies in <strong>Quadrant I</strong>: &theta;<sub>R</sub> = &alpha; = <strong>${thetaR.toFixed(2)}°</strong>.`;
+      }
+
+      dom.derivationStepsList.innerHTML = `
+        <div class="step-card">
+          <span class="step-tag-text">STEP 01 : PRINCIPLE</span>
+          <h3 class="step-header-text">1. Law of Polygon of Forces</h3>
+          <p class="step-body-p">
+            "The Law of Polygon of Forces states that if a number of coplanar concurrent forces (${appliedForces.map(f => f.name).join(', ')}) acting on a particle are represented in magnitude and direction by the sides of an open polygon taken in order (head-to-tail), their Resultant R is represented by the closing side taken in the opposite order. The force required to keep the central ring exactly at the center (in static equilibrium) is the Equilibrant, permanently locked on 0.0°. In equilibrium, the Equilibrant equals the theoretical Resultant in magnitude and opposes it: Equilibrant = R @ 0°."
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-tag-text">STEP 02 : RECTANGULAR RESOLUTION OF APPLIED FORCES</span>
+          <h3 class="step-header-text">2. Component Algebraic Sums (&Sigma;Fx &amp; &Sigma;Fy) of W₁–W₄</h3>
+          
+          <div class="math-box">
+            \\[ \\sum F_x = ${fxTerms} = \\mathbf{${sumX.toFixed(2)}\\text{ ${state.unit}}} \\quad ${xDir} \\]
+          </div>
+
+          <div class="math-box">
+            \\[ \\sum F_y = ${fyTerms} = \\mathbf{${sumY.toFixed(2)}\\text{ ${state.unit}}} \\quad ${yDir} \\]
+          </div>
+        </div>
+
+        <div class="step-card">
+          <span class="step-tag-text">STEP 03 : THEORETICAL RESULTANT &amp; BALANCING EQUILIBRANT</span>
+          <h3 class="step-header-text">3. Theoretical Resultant Gap (R<sub>theo</sub>) and Direction (&theta;<sub>R</sub>)</h3>
+
+          <p class="step-body-p">Theoretical Resultant magnitude (closing side of polygon from O to D):</p>
+          <div class="math-box">
+            \\[ R_{\\text{theo}} = \\sqrt{(\\sum F_x)^2 + (\\sum F_y)^2} = \\sqrt{(${sumX.toFixed(2)})^2 + (${sumY.toFixed(2)})^2} = \\mathbf{${R.toFixed(2)}\\text{ ${state.unit}}} \\]
+          </div>
+
+          <p class="step-body-p" style="margin-top:0.35rem;">Positive reference acute angle &alpha; via tangent ratio:</p>
+          <div class="math-box">
+            \\[ \\alpha = \\tan^{-1}\\!\\left(\\left|\\dfrac{\\sum F_y}{\\sum F_x}\\right|\\right) = \\tan^{-1}\\!\\left(\\dfrac{|${sumY.toFixed(2)}|}{|${sumX.toFixed(2)}|}\\right) = \\mathbf{${alpha.toFixed(2)}^\\circ} \\]
+          </div>
+
+          <div class="angle-interpretation-box">
+            <div class="angle-row">
+              <span class="angle-label">Theoretical Resultant Direction (&theta;<sub>R</sub>):</span>
+              <span class="angle-val">${thetaR.toFixed(2)}° (${quadrantName})</span>
+            </div>
+            <div class="angle-row">
+              <span class="angle-label">Theoretical Balancing Equilibrant Direction (&theta;<sub>E</sub>):</span>
+              <span class="angle-val">${thetaE.toFixed(2)}° (&theta;<sub>R</sub> + 180°)</span>
+            </div>
+            <p class="step-body-p" style="font-size:0.77rem; color:var(--text-secondary); margin-top:0.35rem;">
+              ${quadrantExplanation}
+            </p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <span class="step-tag-text">STEP 04 : EXPERIMENTAL VERIFICATION &amp; PERCENTAGE ERROR</span>
+          <h3 class="step-header-text">4. Verification (< 5% Error Condition)</h3>
+          <p class="step-body-p">
+            Compare the measured graphical unclosed gap (theoretical Resultant R<sub>theo</sub> = <strong>${R.toFixed(2)} ${state.unit}</strong>) with the practical Equilibrant weight (Equilibrant = <strong>${eqVal.toFixed(2)} ${state.unit}</strong> at 0.0°):
+          </p>
+          <div class="math-box">
+            \\[ \\text{Percentage Error} = \\dfrac{|\\text{Equilibrant} - R_{\\text{theo}}|}{R_{\\text{theo}}} \\times 100\\% = \\dfrac{|${eqVal.toFixed(2)} - ${R.toFixed(2)}|}{${R.toFixed(2)}} \\times 100\\% = \\mathbf{${percentError.toFixed(2)}\\%} \\]
+          </div>
+          <p class="step-body-p" style="margin-top:0.35rem;">
+            ${isEquilibrium
+              ? `✓ <strong>Law of Polygon Verified (Ring Centered):</strong> The percentage error is <strong>${percentError.toFixed(2)}% (&lt; 5%)</strong>. The central ring floats freely concentric with the central peg without touching it. The practical Equilibrant successfully balances the resultant of W₁–W₄, closing the vector polygon!`
+              : `⚠️ <strong>Ring Off-Center:</strong> Current percentage error = <strong>${percentError.toFixed(2)}%</strong> (Net unbalanced force = <strong>${netR.toFixed(2)} ${state.unit}</strong>). Adjust Equilibrant weight at locked 0° to balance the ring (Error &lt; 5%).`
+            }
+          </p>
+        </div>
+      `;
+
+      if (window.katex) {
+        try {
+          const boxes = dom.derivationStepsList.querySelectorAll('.math-box');
+          boxes.forEach(b => {
+            let t = b.textContent.trim().replace(/^\\\[/, '').replace(/\\\]$/, '').trim();
+            window.katex.render(t, b, { displayMode: true, throwOnError: false });
+          });
+        } catch (e) {}
+      }
+    }
+
+    // ==========================================================================
+    // UI SYNCHRONIZATION
+    // ==========================================================================
+    function updateMetrics(solution) {
+      const { sumX, sumY, R, thetaR, thetaE, Weq, W5, percentError, netR, isEquilibrium } = solution;
+
+      dom.dispFx.innerHTML = `${sumX.toFixed(2)} <span style="font-size:0.72rem; font-weight:400;">${state.unit}</span>`;
+      dom.dispFy.innerHTML = `${sumY.toFixed(2)} <span style="font-size:0.72rem; font-weight:400;">${state.unit}</span>`;
+      dom.dispR.innerHTML = `${R.toFixed(2)} <span style="font-size:0.72rem; font-weight:400;">${state.unit}</span>`;
+      dom.dispTheta.textContent = `${thetaR.toFixed(1)}° / ${thetaE.toFixed(1)}°`;
+
+      if (isEquilibrium) {
+        dom.ringBadge.className = 'ring-badge centered';
+        dom.ringBadge.textContent = `RING CENTERED (EQUILIBRIUM ACHIEVED: Error = ${percentError.toFixed(1)}% < 5%)`;
+      } else {
+        dom.ringBadge.className = 'ring-badge offset';
+        dom.ringBadge.textContent = `RING OFF-CENTER (Unbalance = ${netR.toFixed(1)} ${state.unit}, Error = ${percentError.toFixed(1)}% — Adjust Equilibrant Weight)`;
+      }
+    }
+
+    // ==========================================================================
+    // NOTIFICATION ALERT MESSAGE ENGINE (RING CENTERED MANUALLY)
+    // ==========================================================================
+    function playNotificationChime() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.10);
+        osc.frequency.setValueAtTime(783.99, now + 0.20);
+
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } catch (e) {}
+    }
+
+    function setRingToast(show) {
+      if (!dom.ringToast) return;
+      dom.ringToast.classList.toggle('show', !!show && state.currentPage === 'mechanics');
+      if (show) {
+        const sol = solveSystem();
+        dom.ringToast.innerHTML = `
+          <span class="ring-toast-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span>✓ Ring Centered! Equilibrium verified: Error = ${sol.percentError.toFixed(2)}% (&lt; 5%)</span>
+        `;
+      }
+    }
+
+    function handleEquilibriumTransition(solution) {
+      setRingToast(solution.isEquilibrium);
+
+      if (solution.isEquilibrium && !state.wasEquilibrium) {
+        if (state.currentPage === 'mechanics') playNotificationChime();
+        dom.ringBadge.classList.remove('just-centered');
+        void dom.ringBadge.offsetWidth;
+        dom.ringBadge.classList.add('just-centered');
+      }
+      state.wasEquilibrium = solution.isEquilibrium;
+    }
+
+    function onStateChanged() {
+      const solution = solveSystem();
+      updateMetrics(solution);
+      updateEquilibrantCardInfo(solution);
+      renderCanvas();
+      handleEquilibriumTransition(solution);
+      renderDerivation(solution);
+    }
+
+    // ==========================================================================
+    // EVENT LISTENERS & SETUP
+    // ==========================================================================
+    function setupEvents() {
+      // Launch from Hero to Mechanics Lab
+      dom.btnLaunchLab.addEventListener('click', () => {
+        setPage('mechanics');
+      });
+
+      dom.btnReturnHero.addEventListener('click', () => {
+        setPage('get-started');
+      });
+
+      // Page Switch Buttons (Header Tabs)
+      dom.pageSwitchBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setPage(btn.dataset.pageTarget);
+        });
+      });
+
+      // Hash navigation check
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.toLowerCase();
+        if (hash === '#mechanics') {
+          if (state.currentPage !== 'mechanics') setPage('mechanics');
+        } else if (hash === '#get-started' || hash === '') {
+          if (state.currentPage !== 'get-started') setPage('get-started');
+        }
+      });
+
+      // Themes
+      const toggleTheme = () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+        renderCanvas();
+      };
+      dom.heroThemeBtn.addEventListener('click', toggleTheme);
+      dom.appThemeBtn.addEventListener('click', toggleTheme);
+
+      // Units toggle — convert all force values (capped at 1000)
+      dom.unitBtnGms.addEventListener('click', () => {
+        if (state.unit === 'gms') return;
+        const prevUnit = state.unit;
+        state.unit = 'gms';
+        dom.unitBtnGms.classList.add('active');
+        dom.unitBtnN.classList.remove('active');
+        state.forces.forEach(f => {
+          f.magnitude = convertMagnitude(f.magnitude, prevUnit, 'gms');
+        });
+        dom.unitLabels.forEach(l => l.textContent = 'gms');
+        renderForceInputs();
+        onStateChanged();
+      });
+
+      dom.unitBtnN.addEventListener('click', () => {
+        if (state.unit === 'N') return;
+        const prevUnit = state.unit;
+        state.unit = 'N';
+        dom.unitBtnN.classList.add('active');
+        dom.unitBtnGms.classList.remove('active');
+        state.forces.forEach(f => {
+          f.magnitude = convertMagnitude(f.magnitude, prevUnit, 'N');
+        });
+        dom.unitLabels.forEach(l => l.textContent = 'N');
+        renderForceInputs();
+        onStateChanged();
+      });
+
+      // Mechanics in-page navigation chips
+      dom.navTabChips.forEach(btn => {
+        btn.addEventListener('click', () => {
+          dom.navTabChips.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = document.getElementById(btn.dataset.section);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // View modes (Apparatus / Polygon / Space)
+      dom.viewSubBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          dom.viewSubBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.viewMode = btn.dataset.view;
+
+          if (state.viewMode === 'apparatus') {
+            dom.canvasTitleTag.textContent = 'VIRTUAL FORCE TABLE';
+            dom.viewModeTag.textContent = 'PULLEYS ROTATABLE 0-360°';
+            dom.canvasHintTag.textContent = '💡 Touch & drag pulleys to rotate • Tap [−]/[+] near any knob to adjust force directly';
+          } else if (state.viewMode === 'polygon') {
+            dom.canvasTitleTag.textContent = 'VECTOR POLYGON (TIP-TO-TAIL)';
+            dom.viewModeTag.textContent = 'GRAPHICAL CLOSURE';
+            dom.canvasHintTag.textContent = '📐 Fixed-window polygon with head-to-tail junction angle arcs';
+          } else {
+            dom.canvasTitleTag.textContent = 'SPACE DIAGRAM';
+            dom.viewModeTag.textContent = 'ORIGIN CONCURRENT POINT O';
+            dom.canvasHintTag.textContent = '🎯 Concurrent forces radiating outward from origin O';
+          }
+          renderCanvas();
+        });
+      });
+
+      // Add Force (max magnitude 1000)
+      dom.btnAddForce.addEventListener('click', () => {
+        const next = state.forces.length;
+        state.forces.push({
+          id: `f_${Date.now()}`,
+          name: `F${next}`,
+          magnitude: 200,
+          angle: normAngle(next * 70),
+          isEquilibrant: false,
+        });
+        renderForceInputs();
+        onStateChanged();
+      });
+
+      // Auto Ring Center: Adjusts Equilibrant (locked at 0°) and applied forces to center the ring
+      dom.btnAutoBalance.addEventListener('click', () => {
+        const eq = state.forces.find(f => f.isEquilibrant || f.id === 'eq') || state.forces[0];
+        const applied = state.forces.filter(f => f !== eq);
+        if (!eq || applied.length === 0) return;
+
+        eq.name = 'Equilibrant';
+        eq.isEquilibrant = true;
+        eq.isFixed = true;
+        eq.angle = 0; // Strictly locked at 0°
+
+        // Balance the applied forces so resultant points at 180°
+        // Adjust the last applied force to cancel y-component
+        const lastApp = applied[applied.length - 1];
+        const otherApp = applied.filter(f => f !== lastApp);
+
+        let sX = 0, sY = 0;
+        otherApp.forEach(f => {
+          const r = toRad(f.angle);
+          sX += f.magnitude * Math.cos(r);
+          sY += f.magnitude * Math.sin(r);
+        });
+
+        const targetMag = Math.max(lastApp.magnitude, Math.abs(sY) + 30);
+        lastApp.magnitude = targetMag;
+        const sinVal = Math.max(-1, Math.min(1, -sY / targetMag));
+        const angRad = Math.PI - Math.asin(sinVal);
+        lastApp.angle = normAngle(toDeg(angRad));
+
+        const totSumX = sX + lastApp.magnitude * Math.cos(angRad);
+        const magPr = state.unit === 'N' ? 2 : 1;
+        eq.magnitude = parseFloat(Math.max(0, -totSumX).toFixed(magPr));
+
+        renderForceInputs();
+        onStateChanged();
+      });
+
+      // Reset Forces
+      dom.btnResetForces.addEventListener('click', () => {
+        const isN = state.unit === 'N';
+        state.forces = [
+          { id: 'eq', name: 'Equilibrant', magnitude: isN ? 2.0 : 200, angle: 0, isEquilibrant: true, isFixed: true },
+          { id: 'w1', name: 'W₁', magnitude: isN ? 1.6 : 160, angle: 70,  isEquilibrant: false },
+          { id: 'w2', name: 'W₂', magnitude: isN ? 1.5 : 150, angle: 140, isEquilibrant: false },
+          { id: 'w3', name: 'W₃', magnitude: isN ? 1.4 : 140, angle: 210, isEquilibrant: false },
+          { id: 'w4', name: 'W₄', magnitude: isN ? 1.3 : 130, angle: 280, isEquilibrant: false },
+        ];
+        renderForceInputs();
+        onStateChanged();
+      });
+
+      // Record & Clear Table
+      dom.btnRecordReading.addEventListener('click', recordReading);
+      dom.btnClearTable.addEventListener('click', () => {
+        if (confirm('Clear all recorded readings?')) {
+          state.recordedReadings = [];
+          renderObservationTable();
+        }
+      });
+
+      // Animation
+      dom.btnAnimPlay.addEventListener('click', () => {
+        if (state.isPlayingAnim) {
+          state.isPlayingAnim = false;
+          if (state.animTimer) clearInterval(state.animTimer);
+          dom.playBtnLabel.textContent = '▶ Play Polygon';
+        } else {
+          state.isPlayingAnim = true;
+          state.animStep = 0;
+          dom.playBtnLabel.textContent = '⏸ Pause';
+          const total = state.forces.length;
+          state.animTimer = setInterval(() => {
+            state.animStep++;
+            if (state.animStep > total) {
+              state.isPlayingAnim = false;
+              clearInterval(state.animTimer);
+              state.animStep = -1;
+              dom.playBtnLabel.textContent = '▶ Play Polygon';
+            }
+            dom.stepBadge.textContent = state.animStep === -1 ? 'All Active' : `Step ${state.animStep} of ${total}`;
+            renderCanvas();
+          }, 700);
+        }
+      });
+
+      dom.btnAnimPrev.addEventListener('click', () => {
+        state.isPlayingAnim = false;
+        if (state.animTimer) clearInterval(state.animTimer);
+        dom.playBtnLabel.textContent = '▶ Play Polygon';
+        const total = state.forces.length;
+        if (state.animStep === -1) state.animStep = total - 1;
+        else state.animStep = Math.max(0, state.animStep - 1);
+        dom.stepBadge.textContent = `Step ${state.animStep} of ${total}`;
+        renderCanvas();
+      });
+
+      dom.btnAnimNext.addEventListener('click', () => {
+        state.isPlayingAnim = false;
+        if (state.animTimer) clearInterval(state.animTimer);
+        dom.playBtnLabel.textContent = '▶ Play Polygon';
+        const total = state.forces.length;
+        if (state.animStep === -1) state.animStep = 1;
+        else if (state.animStep >= total) state.animStep = -1;
+        else state.animStep++;
+        dom.stepBadge.textContent = state.animStep === -1 ? 'All Active' : `Step ${state.animStep} of ${total}`;
+        renderCanvas();
+      });
+
+      dom.btnPrintSheet.addEventListener('click', () => window.print());
+      window.addEventListener('resize', renderCanvas);
+    }
+
+    // ==========================================================================
+    // REACT BITS: PARTICLES CANVAS & BENTO POINTER GLOW
+    // ==========================================================================
+    function initHeroInteractiveElements() {
+      // 1. Spotlight Pointer Glow Tracking
+      const cards = document.querySelectorAll('.spotlight-card');
+      cards.forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+      });
+
+      // 2. Vector Particle Mesh Background
+      const canvas = document.getElementById('heroParticlesCanvas');
+      if (!canvas) return;
+      const pCtx = canvas.getContext('2d');
+      let particles = [];
+      let mouseX = -1000;
+      let mouseY = -1000;
+
+      function resize() {
+        if (!canvas.parentElement) return;
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = Math.min(50, Math.max(20, Math.floor(((canvas.width || 800) * (canvas.height || 600)) / 16000)));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * (canvas.width || 800),
+          y: Math.random() * (canvas.height || 600),
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          radius: Math.random() * 1.5 + 1,
+        });
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (state.currentPage !== 'get-started') return;
+        const hero = dom.viewGetStarted;
+        if (!hero) return;
+        const rect = hero.getBoundingClientRect();
+        if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          mouseX = e.clientX - rect.left;
+          mouseY = e.clientY - rect.top;
+        } else {
+          mouseX = -1000;
+          mouseY = -1000;
+        }
+      });
+
+      function loop() {
+        if (state.currentPage === 'get-started') {
+          if (!canvas.width || !canvas.height) resize();
+          pCtx.clearRect(0, 0, canvas.width, canvas.height);
+          const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+          const dotColor = isDark ? 'rgba(255, 255, 255, 0.65)' : 'rgba(0, 0, 0, 0.45)';
+          const lineColor = isDark ? 'rgba(255, 255, 255, ' : 'rgba(0, 0, 0, ';
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0) p.x = canvas.width;
+            else if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            else if (p.y > canvas.height) p.y = 0;
+
+            const dx = mouseX - p.x;
+            const dy = mouseY - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 95 && dist > 0.01) {
+              const force = (95 - dist) / 95;
+              p.x -= (dx / dist) * force * 1.3;
+              p.y -= (dy / dist) * force * 1.3;
+            }
+
+            pCtx.fillStyle = dotColor;
+            pCtx.beginPath();
+            pCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            pCtx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const pdist = Math.hypot(p.x - p2.x, p.y - p2.y);
+              if (pdist < 105) {
+                const alpha = (1 - pdist / 105) * (isDark ? 0.18 : 0.10);
+                pCtx.strokeStyle = `${lineColor}${alpha})`;
+                pCtx.lineWidth = 0.9;
+                pCtx.beginPath();
+                pCtx.moveTo(p.x, p.y);
+                pCtx.lineTo(p2.x, p2.y);
+                pCtx.stroke();
+              }
+            }
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    // Init
+    function init() {
+      setupEvents();
+      setupTouchApparatus();
+      renderForceInputs();
+      renderObservationTable();
+      initHeroInteractiveElements();
+      onStateChanged();
+
+      if (window.location.hash.toLowerCase() === '#mechanics') {
+        setPage('mechanics');
+      } else {
+        setPage('get-started');
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    window.addEventListener('load', () => {
+      if (window.katex) renderDerivation(solveSystem());
+    });
+
+  })();
+  </script>
+</body>
+</html>
